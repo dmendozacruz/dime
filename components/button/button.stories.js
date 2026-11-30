@@ -3,9 +3,9 @@ import { icon } from "../shared/icons.js";
 import "./button.css";
 
 /** HTML del Button. `as: "a"` lo hace enlace (navega) con el mismo aspecto. */
-export const buttonHTML = ({ text = "Button", as = "button", href = "#", size = "small", width = "default", inverted = false, showIcon = true, disabled = false }) => {
+export const buttonHTML = ({ text = "Button", as = "button", href = "#", size = "small", width = "default", inverted = false, showIcon = true, iconName = "arrow-right", disabled = false }) => {
   const cls = ["dime-button", size === "large" && "dime-button--large", width === "large" && "dime-button--full", inverted && "dime-button--inverted"].filter(Boolean).join(" ");
-  const ico = showIcon ? icon("arrow-right", "dime-button__icon") : "";
+  const ico = showIcon ? icon(iconName, "dime-button__icon") : "";
   const dis = disabled ? ' aria-disabled="true"' : "";
   return as === "a"
     ? `<a class="${cls}" ${disabled ? 'role="link" tabindex="0"' : `href="${href}"`}${dis}><span class="dime-button__label">${text}</span>${ico}</a>`

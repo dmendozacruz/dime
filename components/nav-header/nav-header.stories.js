@@ -24,7 +24,7 @@ export const headerHTML = ({ id = "menu", menuOpen = false, menuOnly = false } =
       <a class="dime-nav-header__logo" href="#" aria-label="Diana Mendoza, home"><img src="logos/name-diana.svg" width="142" height="38" alt=""></a>
       <nav class="dime-nav-header__nav" aria-label="Main"><ul class="dime-nav-header__list" role="list">${items}</ul></nav>
       <div class="dime-nav-header__actions">
-        ${buttonHTML({ text: "Resume", as: "a", href: "#", size: "small", width: "default", inverted: false, showIcon: true }).replace('<a class="', '<a aria-label="Download resume" download class="')}
+        ${buttonHTML({ text: "Resume", as: "a", href: "#", size: "small", width: "default", inverted: false, showIcon: true, iconName: "arrow-circle-down" }).replace('<a class="', '<a aria-label="Download resume" download class="')}
         <button class="dime-icon-button dime-nav-header__toggle" type="button" aria-expanded="${menuOpen}" aria-controls="${id}" aria-label="Menu">${icon("menu", "dime-icon-button__icon")}</button>
       </div>
     </div>
