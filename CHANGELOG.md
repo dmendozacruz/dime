@@ -11,6 +11,12 @@ lo hecho hasta la 0.1.0, con los ids de Figma, está en
 Lo que cambie a partir de ahora va aquí y, al publicarlo, pasa a una versión
 nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
+### Pendiente
+
+- Tras migrar la web: ampliar documentación de componentes (overview, variantes, ubicación,
+  histórico, animación accesible, entradas, zoom/reflow, patrones de escritura). Ver
+  `docs/work/README.md`.
+
 ### Corregido
 
 - **Notas y guía de la skill:** aspectos diferenciales solo con gemelo real (decisión de Diana,

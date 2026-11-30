@@ -43,6 +43,20 @@ conservan; lo que cambió de rumbo queda en la sección fechada donde se decidi�
 
 En todas, la verificación manual con VoiceOver y en dispositivo real sigue pendiente.
 
+## Pendiente tras la migración de la web (decisión Diana, 30-11-2026)
+
+Cuando el portfolio consuma DIME en producción, segunda pasada de documentación en Storybook (Uso / Accesibilidad, y Figma si aplica) para cubrir en cada componente:
+
+- Overview del componente y variante: para qué sirve y para qué no.
+- Ubicación y comportamiento en la web.
+- Histórico: qué ha cambiado respecto de la versión anterior.
+- Animación, incluyendo accesibilidad (control del usuario, `prefers-reduced-motion`).
+- Teclado, ratón, táctil y lector de pantalla.
+- Zoom y reflow.
+- Patrones de escritura.
+
+No bloquea la migración; va después del cierre de `dime-en-la-web`.
+
 ## Plantilla
 
 ```markdown
