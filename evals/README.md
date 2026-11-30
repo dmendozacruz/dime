@@ -7,7 +7,7 @@ skill no ha empeorado después de cambiarla.
 
 | Archivo | Skill | Casos | Estable con |
 | --- | --- | --- | --- |
-| [`component-skill-cases.md`](./component-skill-cases.md) | `accessible-component-doc` | 14 | ≥ 23/28 |
+| [`component-skill-cases.md`](./component-skill-cases.md) | `accessible-component-doc` | 17 | ≥ 28/34 |
 | [`foundations-skill-cases.md`](./foundations-skill-cases.md) | `sync-figma-foundations` | 10 | ≥ 16/20 |
 | [`grill-skill-cases.md`](./grill-skill-cases.md) | `grill-design-system` | 8 | ≥ 13/16 |
 

@@ -116,6 +116,8 @@ Valores `Default` / `Active`; punto con `border/subtle` (también dentro de los 
 
 Sección *Documentation* (`663:309`) en la página Process List, copiada de la del Skip nav (con Responsive: en móvil la línea pasa a la izquierda). Anatomía de 4 partes (punto, línea, título, descripción) con dos pasos; Variantes del paso (Default, Active) y del ítem (Show right, Show left, Last step: yes); Cuándo usarlo con los usos reales (Shori, Preply); Recomendaciones; Do y don't (último paso sin línea frente a línea que sigue); **Process list o lista**; Accesibilidad; Properties (6); Responsive. Cabecera del componente: fecha 24-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Process list o lista» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 **Encontrado en el componente (no corregido, decide Diana):**
 - Con `Show left`, los textos de la izquierda no están enlazados a `Title` ni `Description` (solo los de la derecha), así que muestran "Title / Description". En el ejemplo de la doc se escribieron a mano.
 - Cada ítem mide 72 px fijos: título y descripción quedan muy pegados al paso siguiente.

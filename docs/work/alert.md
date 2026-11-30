@@ -142,6 +142,8 @@ El tipo no necesita texto oculto aparte: el título del Alert ya lo dice ("Downl
 
 Sección *Documentation* (`646:90`) junto al frame del Alert, copiada de la del Badge (sin Responsive). Anatomía de 4 partes (fondo y borde, icono, título, contenido opcional) con los 4 tipos y la versión sin contenido; Cuándo usarlo; Recomendaciones; Do y don't apilados con los casos de Diana en inglés (descarga del CV: "Download started" frente a "Success"; error de descarga con qué hacer frente a "Error / Something went wrong."); **Alert o mensaje de estado** (`role="alert"` frente a `role="status"`, y sin rol si está desde que carga la página); Accesibilidad; Properties (`Type`, `Title`, `Content`, `Show content`). Cabecera del componente: fecha 23-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Alert o mensaje de estado» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 Pendiente (decisión 3, sin respuesta): el texto por defecto del componente sigue siendo "Password entered is not secure enough."; la recomendación era uno neutro.
 
 ## Corrección aprobada por Diana (24-11-2026)

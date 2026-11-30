@@ -145,6 +145,8 @@ Aprobada por Diana (bloque A), sin cambio de tamaño en ninguna variante.
 
 Sección *Documentation* (`645:90`) en la página Inputs, copiada de la del Badge (sin Responsive: el campo ocupa el ancho del contenedor). Anatomía de 5 partes (etiqueta, campo, texto, botón ver contraseña, mensaje de error) con los 6 estados y Masked True/False etiquetados; Cuándo usarlo; Recomendaciones; Do y don't (etiqueta visible frente a sin etiqueta; "Incorrect password." frente a "Error"); **Error del campo o Alert**; Accesibilidad; Properties (`State`, `Masked`, `Placeholder`, `Show description`). Cabecera del componente: fecha 23-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Error del campo o Alert» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 **Encontrado en el componente (no corregido, decide Diana):** con `Masked=False` el campo sigue mostrando puntos (•••); solo cambia el icono a "view off". Debería mostrar el texto escrito.
 
 ## Corrección aprobada por Diana (24-11-2026)

@@ -124,6 +124,8 @@ Set renombrado a `Back to top`; flecha con `content/inverse` (Default, Active, F
 
 Sección *Documentation* (`643:107`) en la página Back to top, copiada de la del Skip nav. Anatomía de 3 partes (círculo, flecha, anillo) con los 4 estados etiquetados; Cuándo usarlo; Recomendaciones (las de `portfolio/CLAUDE.md`: aparece al bajar, oculto también para teclado y lector, no tapa el CTA del footer ni Prev/Next, scroll suave solo sin reduced motion); Do y don't con el botón "Get in touch" (separado frente a solapado); **Enlace o botón**; Accesibilidad; Properties (`State`); Responsive con aviso **warning: posición y aparición pendientes de diseño** (en la web está bloqueado hasta que Diana lo diseñe). Cabecera del componente: fecha 23-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Enlace o botón» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 ## Storybook (26-11-2026)
 
 Web component `<dime-back-to-top>` (`components/back-to-top/`): un enlace con forma de botón que aparece al bajar y se quita del orden de tabulación mientras está oculto. Stories: Default, *Teclado* y *Flotante · solo al subir* (con prueba del scroll). Posición, umbral y animación de entrada cerrados el 26-11-2026 (ver Resumen y estado).

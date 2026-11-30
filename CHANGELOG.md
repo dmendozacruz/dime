@@ -13,6 +13,8 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Corregido
 
+- **Notas y guía de la skill:** aspectos diferenciales solo con gemelo real (decisión de Diana,
+  30-11-2026).
 - **Iconos · Color:** la página explica cómo se colorean de verdad los iconos (en línea, heredando
   el color del componente) y deja la máscara solo para el icono que va como imagen. Decisión
   D-028.

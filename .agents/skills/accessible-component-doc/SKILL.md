@@ -55,7 +55,7 @@ Crear o actualizar esa nota de trabajo con lo que se encuentre.
 
 No preguntar hechos que se puedan comprobar. HTML nativo antes que ARIA.
 
-### Aspectos diferenciales (obligatorio)
+### Aspectos diferenciales (cuando hay gemelo real)
 
 Identificar en qué se diferencia el componente de su gemelo, **sobre todo
 cuando el aspecto no coincide con el comportamiento en código**:
@@ -64,13 +64,18 @@ cuando el aspecto no coincide con el comportamiento en código**:
   si navega, descarga o abre un `mailto:` es `<a>`; si ejecuta una acción en
   la página es `<button>`. Cambia el teclado (Enter frente a Enter y Espacio),
   lo que anuncia el lector de pantalla y en qué lista lo encuentra.
-- Gemelos típicos: Button / Link, Accordion / Tabs, Tooltip / Toggletip,
-  Tabs / navegación, Alert / mensaje de estado.
-- Anotar en la matriz qué etiqueta lleva hoy cada uso en la web.
+- Gemelos con sección en Figma (decisión Diana, 30-11-2026): **Button / Link**
+  ("Button o Link"), **Skip nav** ("Cuándo se ve"). Crear la sección en Figma
+  solo cuando el componente se confunde de verdad con otro (p. ej. Accordion /
+  Tabs, Tooltip / Toggletip si algún día se usa). Si no hay gemelo claro, **no
+  crear** sección de aspectos diferenciales en Figma (Badge, Alert, Card,
+  Divider, Input, Process list, Tooltip, Back to top, Blockquote, etc. —
+  retiradas el 30-11-2026).
+- En la **fase 1**, anotar siempre la comparación en la matriz y qué etiqueta
+  lleva hoy cada uso en la web.
+- En **Storybook**, recoger la diferencia en Uso y en Accesibilidad cuando
+  aplique, aunque no haya sección en Figma.
 - Si no está claro, **preguntar a Diana**. No decidirlo por el aspecto.
-
-Va siempre documentado: en Figma en una sección propia ("Button o Link") y en
-Storybook en Uso y en Accesibilidad.
 
 ### Cerrar decisiones
 
@@ -94,8 +99,8 @@ Cualquier cambio en el **componente** de Figma necesita su visto bueno antes.
 ## Fase 2 · Documentación en Figma (solo diseño)
 
 Seguir [`references/figma-doc.md`](references/figma-doc.md): estructura, fecha
-DD-MM-AAAA, Anatomía, aspectos diferenciales, Properties, slots. Reducida: nada
-de código ni especificaciones de desarrollo.
+DD-MM-AAAA, Anatomía, aspectos diferenciales solo si corresponde, Properties,
+slots. Reducida: nada de código ni especificaciones de desarrollo.
 
 **Parar** para que Diana la revise.
 

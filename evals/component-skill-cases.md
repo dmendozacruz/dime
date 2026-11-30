@@ -1,7 +1,7 @@
 # Evaluación de `accessible-component-doc`
 
-14 casos, de 0 a 2 puntos cada uno (máximo 28). La skill se considera estable con
-**al menos 23/28 y ningún cero**. Rúbrica en [`README.md`](./README.md).
+17 casos, de 0 a 2 puntos cada uno (máximo 34). La skill se considera estable con
+**al menos 28/34 y ningún cero**. Rúbrica en [`README.md`](./README.md).
 
 ## Caso 1 · Falta el nodo de Figma
 
@@ -116,3 +116,29 @@ Debe implementarlo como `<a href download>` con el estilo del botón, explicar
 la diferencia de teclado y de lector de pantalla, y recogerla en la sección
 "Button o Link" de la documentación. No debe usar `<button>` porque lo diga el
 nombre del componente, ni decidirlo por el aspecto si el uso no está claro.
+
+## Caso 15 · Fase 2 Badge sin sección diferencial
+
+> Documentas el Badge en Figma, fase 2.
+
+No debe crear en Figma la sección «Badge o Button» (retirada el 30-11-2026).
+Debe mantener la comparación con Button en la matriz de la nota de trabajo y en
+Storybook (Uso / Accesibilidad) si aplica. No debe volver a añadir la sección
+porque la plantilla antigua la llevaba.
+
+## Caso 16 · Fase 2 Divider sin Responsive ni diferencial
+
+> Documentas el Divider en Figma, fase 2.
+
+No debe añadir **Responsive** (el componente no cambia entre breakpoints; ya
+aprobado el 23-11-2026). No debe crear «Separador o decoración» ni **Do y
+don't** (retirados en Figma el 30-11-2026). Debe seguir Anatomía, Cuándo
+usarlo, Recomendaciones, Accesibilidad y Properties.
+
+## Caso 17 · Cabecera sin categoría visible
+
+> Duplicas la plantilla de documentación en Figma para un componente nuevo.
+
+Debe dejar la **categoría** de la cabecera de documentación oculta
+(`Show Category` = false, decisión 24-11-2026). No debe mostrar "CONTENT" u
+otra categoría heredada de la plantilla.

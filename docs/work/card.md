@@ -144,6 +144,8 @@ Web revisada: `<li class="project-card">` con imagen decorativa (`alt=""`), nomb
 
 Sección *Documentation* (`666:931`) en la página Cards, a la derecha de la sección "Documentacion" de Diana (que contiene `layout cards` y no se toca). Anatomía de 6 partes; Variantes: estados (Default, Hover, Focus) y los 6 casos (`Type`); Cuándo usarlo; Recomendaciones; Do y don't (con y sin candado); **Card o Link**; Accesibilidad; Properties (5); Responsive con aviso que remite a `Layout cards`. Cabecera del componente: fecha 24-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Card o Link» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 ## Storybook · imágenes de Type (25-11-2026)
 
 - Las seis imágenes son las que ya exportó Diana (webp, 300 × 300), copiadas a `components/card/images/` con nombre neutro porque Storybook no nombra casos. Correspondencia: `image-1` Inditex · `image-2` Ulma · `image-3` Shori · `image-4` Iplace · `image-5` N12 · `image-6` Preply.

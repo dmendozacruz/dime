@@ -99,6 +99,9 @@ Componente renombrado a `Blockquote`; property `Text`; gap con `space/2`; comill
 
 Sección *Documentation* (`640:90`) en la página Blockquote, copiada de la del Badge. Anatomía de 3 partes (comillas, texto, autor opcional) con diagrama y tabla; Variantes sin autor y con autor; Cuándo usarlo; Recomendaciones; Do y don't apilados (el componente mide 754): testimonio con autor frente a sin autor, cita corta frente a larga; **Blockquote o texto destacado** con usos reales (Ulma, Inditex) y regla rápida; Accesibilidad; Properties (`Text`, `Show author`, `Author`). Sin Responsive. Cabecera del componente: fecha 23-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Do y don't» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+- Sección «Blockquote o texto destacado» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 ## Storybook (26-11-2026)
 
 Clase `dime-blockquote` sobre `<blockquote>`, con la comilla del Figma (`quote.svg`) pintada por máscara para que siga el token de color (`components/blockquote/`). Va en un `<figure aria-label="Cita">` con `<blockquote>` y, si hay autor, `<figcaption><cite>`. Stories: Default, WithAuthor y Long. axe sin violaciones.

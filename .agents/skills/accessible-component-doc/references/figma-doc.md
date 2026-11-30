@@ -47,9 +47,13 @@ variables. Sustituir todas las instancias y textos del original.
    La etiqueta lleva icono y palabra: `check` en `feedback/success/content`
    con "Hazlo" y `close` en `feedback/error/content` con "Evítalo" (24 px).
    El color nunca va solo.
-7. **Aspectos diferenciales** si hay gemelo ("Button o Link", "Accordion o
-   Tabs"): desde la accesibilidad, con una regla rápida y ejemplos reales de la
-   web. Si el componente lo pide, una **guía de usabilidad**.
+7. **Aspectos diferenciales** solo si el componente tiene un **gemelo real**
+   con el que se confunde en uso o en código (p. ej. "Button o Link", "Accordion
+   o Tabs", "Tooltip o Toggletip" si aplica; Skip nav con "Cuándo se ve"). Desde
+   la accesibilidad, con una regla rápida y ejemplos reales de la web. Si no hay
+   gemelo, **no crear** esta sección en Figma: la fase 1 sigue registrando la
+   diferencia en la matriz y Storybook la recoge en Uso y Accesibilidad si hace
+   falta. Si el componente lo pide, una **guía de usabilidad**.
 8. **Accesibilidad**: breve, lo mínimo que tiene que cumplir.
 9. **Properties**: tabla (Propiedad, Tipo, Valores, Por defecto, Uso) con
    **todas** las properties del set y sus nombres exactos de Figma. Revisarla

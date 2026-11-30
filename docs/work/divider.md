@@ -93,6 +93,8 @@ Cabecera con el título "Divider"; `Type` black · inverse → `Inverted` false 
 - Sin textos sin estilo (salvo el del icono de estado de la plantilla `.Headers`).
 - Pendiente común: la categoría de la cabecera de documentación dice "CONTENT" (heredada).
 - Estado: en revisión por Diana.
+- Sección «Do y don't» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+- Sección «Separador o decoración» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
 
 ## Revisión de Diana (23-11-2026)
 

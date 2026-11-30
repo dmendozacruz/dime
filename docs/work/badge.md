@@ -103,6 +103,8 @@ Componente, página y cabecera renombrados a **Badge**; descripción en español
 
 Sección *Documentation* (`639:88`) en la página Badge, copiada de la del Divider (sin Responsive). Anatomía (texto y borde; un Badge y un grupo de tres), Cuándo usarlo, Recomendaciones, Do y don't (pocas palabras frente a una frase; clasifica frente a "Ver proyecto" que parece pulsable), **Badge o Button** con usos reales de la web y regla rápida, Accesibilidad (lista, sigla con nombre completo) y Properties (`Text`). Cabecera del componente: fecha 23-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Badge o Button» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 ## Storybook (26-11-2026)
 
 Clase `dime-badge` sobre el elemento nativo, sin JS (`components/badge/`). Stories: Default, Sigla (con su significado completo), Grupo de badges (lista) y Wrap. Es texto estático: no recibe foco ni se anuncia como control. axe sin violaciones.

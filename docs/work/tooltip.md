@@ -97,6 +97,8 @@ Padding con `space/3` × `space/2` en las 4 variantes; property `Text`. Decision
 
 Sección *Documentation* (`642:107`) en la página Tooltips, copiada de la del Skip nav. Anatomía de 3 partes (caja, texto, flecha) con las 4 posiciones en dos grupos; Cuándo usarlo; Recomendaciones (retraso de 400 ms al entrar, como la web); Do y don't (dos palabras frente a un texto largo); **Tooltip o Toggletip** con el uso real (candado de Inditex, decorativo) y regla rápida; Accesibilidad; Properties (`Position`, `Text`); Responsive (con el dedo no aparece). Cabecera del componente: fecha 23-11-2026, descripción oculta. Estado: en revisión por Diana.
 
+- Sección «Tooltip o Toggletip» retirada por Diana el 30-11-2026: no tenía sentido para este componente.
+
 **Para la fase 4:** comprobar WCAG 1.4.13 en la tarjeta de Inditex: el tooltip (variante Left) tiene que poder cerrarse con Escape sin mover el ratón ni el foco si tapa contenido de la tarjeta. Hoy es decorativo (`aria-hidden`) y aparece con `:hover` y `:focus-within`.
 
 ## Escape y WCAG 1.4.13 (cerrado, 26-11-2026)
