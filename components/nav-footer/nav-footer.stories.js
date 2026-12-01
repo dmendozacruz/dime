@@ -11,7 +11,7 @@ import "../divider/divider.css";
  *  enlaces y botón. Responde al ancho de su contenedor (desktop, tablet, mobile). */
 export const footerHTML = ({ type = "home", showGithub = true } = {}) => {
   const link = (text, label) =>
-    `<li>${linkHTML({ text, href: "#", size: "large", inverted: true, showIconLeft: false, showIconRight: true, showText: true, disabled: false, ariaLabel: label, newTab: true })}</li>`;
+    `<li>${linkHTML({ text, href: "#", size: "small", inverted: true, showIconLeft: false, showIconRight: true, showText: true, disabled: false, ariaLabel: label, newTab: true })}</li>`;
   const lead = type === "home" ? `<p class="dime-nav-footer__lead">If you think we can build something great together, feel free to reach out.</p>` : "";
   return `<footer class="dime-nav-footer${type === "page" ? " dime-nav-footer--page" : ""}" aria-label="Contact">
   <div class="dime-nav-footer__inner">

@@ -69,7 +69,7 @@ Matriz de la fase 1 (21-11-2026): refleja lo que se sabía entonces. Las filas �
 | Coherencia entre páginas | home y page | — | 3.2.4: mismos enlaces y nombres en todas | — | confirmado como requisito |
 | Tokens | Locales; espaciados 120, 146, 84, 10, 7 sin variable | — | Nunca valores sueltos | — | discrepancia (5) |
 | Contraste y forced colors | Blanco sobre negro 17,4:1 | — | 1.4.3 | — | confirmado |
-| Objetivo táctil | Link large 48; Button small 40 / large 48 | — | 2.5.8 | — | confirmado |
+| Objetivo táctil | Link small 40; Button small 40 / large 48 | — | 2.5.8 | — | confirmado |
 | Zoom y reflow | 3 breakpoints | — | 1.4.10 | — | confirmado |
 | Responsive | desktop · tablet · mobile | — | — | — | discrepancia menor: page tablet 760 frente a 769 |
 
@@ -134,7 +134,7 @@ Página sin el espacio final; padding de 120 con `space/13` (home desktop); copy
 
 ## Fase 2 · Documentación en Figma como patrón (24-11-2026)
 
-Estructura de patrón aprobada por Diana: sin Do y don't ni tabla de Properties (están en cada componente). Sección *Documentation* (`673:107`) a la derecha de la del componente: **Composición** (footer móvil con 5 marcadores y tabla de componente y configuración: título, Link large inverted, Button inverted, Divider inverted, copyright); Variantes home y page a tamaño real en tablet y mobile (desktop, en la sección del componente: escalar las instancias rompía los estilos de texto); Cuándo usarlo; Recomendaciones; **Comportamiento** (home frente a casos de estudio); Accesibilidad; Responsive. Cabecera del componente: fecha 24-11-2026, descripción oculta. Estado: en revisión por Diana.
+Estructura de patrón aprobada por Diana: sin Do y don't ni tabla de Properties (están en cada componente). Sección *Documentation* (`673:107`) a la derecha de la del componente: **Composición** (footer móvil con 5 marcadores y tabla de componente y configuración: título, Link small inverted, Button inverted, Divider inverted, copyright); Variantes home y page a tamaño real en tablet y mobile (desktop, en la sección del componente: escalar las instancias rompía los estilos de texto); Cuándo usarlo; Recomendaciones; **Comportamiento** (home frente a casos de estudio); Accesibilidad; Responsive. Cabecera del componente: fecha 24-11-2026, descripción oculta. Estado: en revisión por Diana.
 
 ## Decisiones de Diana (24-11-2026)
 
@@ -144,7 +144,7 @@ Estructura de patrón aprobada por Diana: sin Do y don't ni tabla de Properties 
 
 ## Storybook (25-11-2026)
 
-- Patrón en `patterns/footer/` (HTML y CSS, sin JavaScript), páginas Uso, Código y Accesibilidad en «Patrones/Footer». Usa Link large inverted, Button inverted y Divider inverted.
+- Patrón en `patterns/footer/` (HTML y CSS, sin JavaScript), páginas Uso, Código y Accesibilidad en «Patrones/Footer». Usa Link small inverted, Button inverted y Divider inverted.
 - Medidas comprobadas en el navegador contra Figma en las 6 variantes: completo 630 · 630 · 648 px y compacto 221 · 313 · 385 px; título, frase, enlaces y botón en las posiciones de Figma.
 - Responde al ancho de su contenedor (container queries), no al de la ventana.
 - Nombres de las variantes en Storybook: «Completo» (Figma `Type=home`) y «Compacto» (`page`), para no nombrar páginas.

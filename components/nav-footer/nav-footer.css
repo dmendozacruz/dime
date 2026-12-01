@@ -1,6 +1,6 @@
 /* Nav Footer · DIME
    Cierre de página con contacto. Figma: página Footer, set Footer (490:2692).
-   Reúne otros componentes: se compone de Link large inverted, Button inverted y Divider
+   Reúne otros componentes: se compone de Link small inverted, Button inverted y Divider
    inverted. Sin JavaScript.
    Responde al ancho de SU contenedor (container queries), no al de la ventana: así
    se ven los tres anchos uno junto a otro en la documentación y se comporta igual a
