@@ -154,3 +154,10 @@ Estructura de patrón aprobada por Diana: sin Do y don't ni tabla de Properties 
 
 A petición de Diana, el Footer deja de ser «patrón» y se llama **Nav Footer**, como en Storybook (donde está dentro de Componentes, igual que el UNav Footer del design system de Nueva York). En Figma: página `↳ Nav Footer` (sin el asterisco), set `Nav Footer`, título de la cabecera de documentación y los textos que decían «patrón».
 - La sección del componente en Figma se llama `Nav Footer` (antes `Documentacion`, que no era la documentación), y el título de su cabecera también.
+
+## Integración en la web: márgenes duplicados (01-12-2026)
+
+Al migrar el footer a la web (rama `dime-en-la-web`), el contenido quedaba a 240 px del borde a 1440 px y a 48 px a 390 px, el doble que en producción (120 y 24). Causa de integración, no del componente: el envoltorio del footer llevaba la clase `container` de la web, con su propio `padding-inline` de 120 px, sobre el `padding-inline` del `__inner`. Arreglado en la web quitando esa clase (el puente ya aporta `max-width` y centrado). Medido tras el cambio en la home: título y copyright a 120 px (1440) y 24 px (390), como en producción.
+- **Documentación:** nota «Márgenes» en `NavFooterUso.mdx` y «Márgenes y contenedor» y «Umbral y barra de desplazamiento» en `NavFooterCodigo.mdx`. Sin cambios en el CSS del componente ni en Figma.
+- **Sin verificar:** las alturas del footer difieren de producción (660 frente a 686 px a 1440) y el compacto de los casos difiere en estructura; queda para la revisión del frente A.
+- **Comprobado en Storybook (01-12-2026):** márgenes del título a 120 px (desktop) y 24 px (tablet y mobile) en las historias Home y Page; las páginas Uso y Código muestran las notas nuevas. La historia `Keyboard` queda desplazada a la izquierda en ventanas estrechas (390 y 768 px); no se ha investigado.

@@ -14,7 +14,7 @@
 - Figma, página `↳ Header nav` (`19:25`), sección `Header` (`337:2480`).
   Lectura 21-11-2026 vía MCP oficial (`use_figma` en lectura). Tres piezas:
   - **`Header`** (`102:7511`, 3 variantes): `Breakpoint` **L-XL** (1440 × 72)
-    · **M** (769 × 72) · **S** (390 × **76**).
+    · **M** (769 × 72) · **S** (390 × **76**). *Actualizado: Diana confirma 60 px en tablet y mobile (Figma y Storybook); los 72/76 de esta lectura son anteriores.*
     - L-XL: logo `Name Diana`, `Nav item` con 4 ítems ("Home", "Works",
       "About me", "Contact"; el primero en Active) y un `Button` small con el
       texto de plantilla **"Button"** e icono `arrow right`. El `icon button`
@@ -81,7 +81,7 @@ Matriz de la fase 1 (21-11-2026): refleja lo que se sabía entonces. Las filas �
 - `Show Item 4/5/6`: el Tabs usa `Show item 3/4` (minúscula).
 - Blur de fondo sin estilo de efecto (DIME tiene `Elevation / *` para sombras,
   no para blur) y relleno blanco sin variable en M.
-- Alto de S (76) distinto de L-XL y M (72); el CHANGELOG dice tablet 78.
+- ~~Alto de S (76) distinto de L-XL y M (72); el CHANGELOG dice tablet 78.~~ Resuelto: 72 desktop, 60 tablet y mobile; los 76/78 eran del diseño antiguo.
 - Texto de plantilla "Button" en el CTA.
 
 ## Decisiones y alternativas
@@ -129,7 +129,7 @@ Aprobada por Diana (bloque A), sin cambio de tamaño en ninguna variante.
 
 - **Menú abierto (móvil y tablet):** existe en los diseños de Diana; falta traerlo a la librería (pendiente de cómo).
 - **Botón del header:** corregido por Diana en Figma como está en la web.
-- **Altos:** 72 en desktop y tablet, 76 en móvil (cambiados por Diana). Recomendación pendiente para móvil.
+- **Altos (vigentes):** 72 en desktop y 60 en tablet y mobile, confirmados por Diana (Figma y Storybook). Los 76 y 78 son del diseño antiguo de la web.
 - **Blur:** en la web `backdrop-filter: blur(4.15px)` sobre blanco al 85 % (equivale al 8,3 de Figma). Recomendación pendiente: estilo de efecto.
 - **Estilo de efecto `Blur / Header`** creado (desenfoque de fondo 8,3; en CSS `blur(4.15px)`) y aplicado a las 3 variantes. Junto a `Elevation / *`. Pendiente: llevarlo a los tokens con `sync-figma-foundations`.
 - Alto móvil: 60 px (Diana bajó el botón de menú).
@@ -192,3 +192,8 @@ Decisión de Diana: fondo `background/default` al 85 % (opacidad de la pintura, 
 
 A petición de Diana, el Header deja de ser «patrón» y se llama **Nav Header**, como en Storybook (dentro de Componentes, igual que el UNav Header del design system de Nueva York). En Figma: página `↳ Nav Header` (sin el asterisco), set `Nav Header`, título de la cabecera de documentación y los textos que decían «patrón». Los subcomponentes (`Item`, `Nav item`, `Menu`, `Menu item`) mantienen su nombre.
 - La sección del componente en Figma también se llama `Nav Header` (antes `Header`), con el título de su cabecera y el de la primera subsección. Las dos subsecciones («Nav Header» y «Nav items») tenían el texto de plantilla «Frame description text that’s just a little longer»: se oculta la descripción (y la categoría) para que sean como el resto de cabeceras, que no llevan introducción.
+
+## Integración en la web: alturas y umbral (01-12-2026)
+
+Confirmado por Diana: 72 px en desktop y 60 px en tablet y mobile (Figma y Storybook); los 76 y 78 px de lecturas anteriores eran del diseño antiguo de la web. En la web se quitó el alto de 78 px de mobile y el espacio bajo el header fijo sigue ahora la altura real de la barra (`ResizeObserver`), porque el umbral del componente es el ancho del header y, con barra de desplazamiento visible, el cambio a tablet ocurre hacia los 1039 px de ventana. Documentado en `NavHeaderUso.mdx` y `NavHeaderCodigo.mdx`. Sin cambios en el CSS del componente.
+- **Comprobado en Storybook (01-12-2026):** historias Desktop 72 px, Tablet y Mobile 60 px; las páginas Uso y Código muestran las notas nuevas.

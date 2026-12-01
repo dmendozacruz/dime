@@ -19,6 +19,11 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Corregido
 
+- **Nav Header y Nav Footer · documentación de integración:** el umbral tablet/desktop es el ancho del
+  componente y no el de la ventana (con barra de desplazamiento visible cambia hacia 1039 px), y el
+  espacio bajo un header fijo debe seguir su altura real (72 px desktop, 60 px tablet y mobile). El
+  footer lleva ya sus márgenes laterales: un contenedor con padding los duplica. Sin cambios en el
+  CSS de los componentes ni en Figma (01-12-2026).
 - **Notas y guía de la skill:** aspectos diferenciales solo con gemelo real (decisión de Diana,
   30-11-2026).
 - **Iconos · Color:** la página explica cómo se colorean de verdad los iconos (en línea, heredando

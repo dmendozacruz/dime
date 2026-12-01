@@ -94,6 +94,8 @@ Sin frase: el título, los enlaces y el botón. En desktop van los tres en una f
 
 El componente responde al ancho de su contenedor, no al de la ventana.
 
+**Márgenes: no los añadas por fuera.** El propio `.dime-nav-footer__inner` ya lleva los márgenes laterales (120 px en desktop, 24 px en tablet y mobile). Si lo envuelves en un contenedor de página con padding lateral (como un `.container`), los márgenes se suman: el contenido queda a 240 px del borde en desktop y a 48 px en mobile, el doble de lo diseñado. Para limitar el ancho máximo usa un contenedor sin padding lateral.
+
 <ScrollTable>
   <thead><tr><th>Breakpoint</th><th>Ancho</th><th>Comportamiento</th></tr></thead>
   <tbody>

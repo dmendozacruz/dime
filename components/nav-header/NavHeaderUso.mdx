@@ -126,3 +126,5 @@ El componente responde al ancho de su contenedor.
     <tr><td><strong>Mobile</strong></td><td>≤ 768 px</td><td>60 px de alto, márgenes de 24 px.</td></tr>
   </tbody>
 </ScrollTable>
+
+Los anchos de la tabla son los **del header**, no los de la ventana. Si la página muestra una barra de desplazamiento visible (unos 15 px), el cambio a tablet ocurre con la ventana algo más ancha, hacia los 1039 px. Como la altura cambia entre 72 y 60 px, el espacio reservado bajo un header fijo debe seguir su altura real y no un breakpoint de ventana.
