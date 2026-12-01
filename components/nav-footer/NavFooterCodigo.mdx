@@ -54,11 +54,11 @@ HTML y CSS, sin JavaScript y sin web component propio. Usa las clases de Link, B
 
 El CSS usa **container queries** (`@container`), no media queries: el footer responde al ancho de su contenedor. Así a pantalla completa se comporta igual que con la ventana y, en la documentación, se ven los tres anchos uno junto a otro.
 
-- **Tablet (hasta 1024 px, `@container (max-width: 64rem)`):** márgenes de 24 px, título de 48 px (40 px en el compacto, que pasa arriba), frase de 24/32, y el Button pasa a large.
-- **Mobile (hasta 768 px, `@container (max-width: 48rem)`):** enlaces y botón apilados, Button a todo el ancho, copyright centrado y alto mínimo de 648 px.
+- **Tablet (hasta 1024 px, `@container (max-width: 64rem)`):** márgenes de 32 px, título de 48 px (40 px en el compacto, que pasa arriba), frase de 24/32, y el Button pasa a large.
+- **Mobile (hasta 768 px, `@container (max-width: 48rem)`):** márgenes de 24 px, enlaces y botón apilados, Button a todo el ancho, copyright centrado y alto mínimo de 648 px.
 - El HTML es el mismo en los tres anchos.
 
-**Márgenes y contenedor.** Los márgenes laterales son el `padding-inline` de `.dime-nav-footer__inner` (`--space-13`, 120 px; 24 px en tablet y mobile). Un ancestro con su propio `padding-inline` los duplica. Si necesitas centrar y limitar el ancho (por ejemplo a 1440 px), usa un envoltorio con `max-width` y `margin-inline: auto` **sin padding lateral**.
+**Márgenes y contenedor.** Los márgenes laterales son el `padding-inline` de `.dime-nav-footer__inner` (`--space-13`, 120 px en desktop; `--space-7`, 32 px en tablet; `--space-6`, 24 px en mobile: los márgenes del grid). Un ancestro con su propio `padding-inline` los duplica. Si necesitas centrar y limitar el ancho (por ejemplo a 1440 px), usa un envoltorio con `max-width` y `margin-inline: auto` **sin padding lateral**.
 
 **Umbral y barra de desplazamiento.** Igual que el Nav Header, las container queries miden el ancho del contenedor y no el de la ventana: con una barra de desplazamiento visible (unos 15 px) el cambio a tablet ocurre algo más tarde que a los 1024 px de ventana. Si el footer se integra en una página cuyo contenedor no ocupa todo el ancho, el umbral dependerá de ese contenedor.
 

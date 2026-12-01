@@ -94,13 +94,13 @@ Sin frase: el título, los enlaces y el botón. En desktop van los tres en una f
 
 El componente responde al ancho de su contenedor, no al de la ventana.
 
-**Márgenes: no los añadas por fuera.** El propio `.dime-nav-footer__inner` ya lleva los márgenes laterales (120 px en desktop, 24 px en tablet y mobile). Si lo envuelves en un contenedor de página con padding lateral (como un `.container`), los márgenes se suman: el contenido queda a 240 px del borde en desktop y a 48 px en mobile, el doble de lo diseñado. Para limitar el ancho máximo usa un contenedor sin padding lateral.
+**Márgenes: no los añadas por fuera.** El propio `.dime-nav-footer__inner` ya lleva los márgenes laterales (120 px en desktop, 32 px en tablet y 24 px en mobile). Si lo envuelves en un contenedor de página con padding lateral (como un `.container`), los márgenes se suman: el contenido queda a 240 px del borde en desktop, a 64 px en tablet y a 48 px en mobile, el doble de lo diseñado. Para limitar el ancho máximo usa un contenedor sin padding lateral.
 
 <ScrollTable>
   <thead><tr><th>Breakpoint</th><th>Ancho</th><th>Comportamiento</th></tr></thead>
   <tbody>
     <tr><td><strong>Desktop</strong></td><td>&gt; 1024 px</td><td>Márgenes de 120 px. Button small.</td></tr>
-    <tr><td><strong>Tablet</strong></td><td>769 – 1024 px</td><td>Márgenes de 24 px, título de 48 px (40 px en compacto), Button large.</td></tr>
+    <tr><td><strong>Tablet</strong></td><td>769 – 1024 px</td><td>Márgenes de 32 px, título de 48 px (40 px en compacto), Button large.</td></tr>
     <tr><td><strong>Mobile</strong></td><td>≤ 768 px</td><td>Enlaces en una fila, Button a todo el ancho y copyright centrado.</td></tr>
   </tbody>
 </ScrollTable>

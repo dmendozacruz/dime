@@ -19,6 +19,13 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Corregido
 
+- **Nav Footer · márgenes de tablet:** 32 px (antes 24 px) en la home y en el compacto, como el grid de
+  tablet y Figma; mobile mantiene 24 px y desktop 120 px. Se añade la regla de mobile en el CSS para que
+  no herede el margen de tablet. **Layout y grid:** altos de header actualizados (60 px en tablet y
+  mobile, 72 px en desktop) (01-12-2026).
+- **Nav Header · bloqueo de scroll:** nota en la documentación: al abrir el menú, `overflow: hidden` en
+  `<html>` quita el scrollbar clásico y el header fijo salta 15 px; se evita con
+  `scrollbar-gutter: stable` en `html` (01-12-2026).
 - **Nav Header y Nav Footer · documentación de integración:** el umbral tablet/desktop es el ancho del
   componente y no el de la ventana (con barra de desplazamiento visible cambia hacia 1039 px), y el
   espacio bajo un header fijo debe seguir su altura real (72 px desktop, 60 px tablet y mobile). El

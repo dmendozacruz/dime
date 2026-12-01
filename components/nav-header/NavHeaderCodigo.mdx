@@ -58,6 +58,8 @@ La barra usa **container queries** y el menú abierto, el suyo, por separado. El
 - **Mobile (hasta 768 px, `@container (max-width: 48rem)`):** márgenes de 24 px, también en la barra del menú.
 - El HTML es el mismo en los tres anchos.
 
+**Bloqueo de scroll al abrir el menú.** El componente pone `overflow: hidden` en `<html>` mientras el menú está abierto. Con una barra de desplazamiento clásica (ratón, Windows) eso la quita, la ventana se ensancha 15 px y el header fijo se desplaza a la derecha y vuelve al cerrar. Para evitarlo, reserva el hueco con `html { scrollbar-gutter: stable; }`. En móviles y tablets con barra superpuesta no ocurre.
+
 **Umbral y barra de desplazamiento.** Las container queries miden el ancho del header y no el de la ventana. Con una barra de desplazamiento visible (unos 15 px), el header mide 15 px menos que la ventana y pasa a tablet hacia los 1039 px de ventana, no a los 1024. Si colocas el header en `position: fixed` y reservas el hueco con `padding-top`, **no uses una media query de ventana para ese hueco**: la altura cambia entre 72 y 60 px con el umbral del contenedor, y una media query dejaría un hueco de 12 px en esa franja. Lee la altura real de `.dime-nav-header__bar`, por ejemplo con un `ResizeObserver`.
 
 ## Tokens

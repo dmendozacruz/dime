@@ -161,3 +161,9 @@ Al migrar el footer a la web (rama `dime-en-la-web`), el contenido quedaba a 240
 - **Documentación:** nota «Márgenes» en `NavFooterUso.mdx` y «Márgenes y contenedor» y «Umbral y barra de desplazamiento» en `NavFooterCodigo.mdx`. Sin cambios en el CSS del componente ni en Figma.
 - **Sin verificar:** las alturas del footer difieren de producción (660 frente a 686 px a 1440) y el compacto de los casos difiere en estructura; queda para la revisión del frente A.
 - **Comprobado en Storybook (01-12-2026):** márgenes del título a 120 px (desktop) y 24 px (tablet y mobile) en las historias Home y Page; las páginas Uso y Código muestran las notas nuevas. La historia `Keyboard` queda desplazada a la izquierda en ventanas estrechas (390 y 768 px); no se ha investigado.
+
+## Márgenes de tablet a 32 px (01-12-2026)
+
+Diana corrige el footer de tablet en Figma: márgenes de 32 px (antes 24 px), como el grid (mobile 24 · tablet 32 · desktop 120). Medido en Figma (`490:2721` y `490:2749`: contenido en x = 32, ancho 705). En Storybook estaba implementado a 24 px: corregido en `nav-footer.css` (tablet `--space-7`; regla de mobile a `--space-6`) y en la documentación (Uso y Código). La web lo refleja en `dime-after-dime.css`.
+- **Pendiente de decisión:** en Figma los enlaces de contacto de tablet y mobile miden 138 × 48 px (Link large) y en Storybook 100 × 40 px (small, desde `7c509fb`). No se ha cambiado.
+
