@@ -41,7 +41,7 @@ La tarjeta estándar lleva un placeholder: `<span class="dime-card__image dime-c
 <ScrollTable>
   <thead><tr><th>Clase</th><th>Uso</th></tr></thead>
   <tbody>
-    <tr><td><code>.dime-card</code></td><td>En un <code>&lt;article&gt;</code>. 300 × 300 px como máximo, borde de 0,5 px.</td></tr>
+    <tr><td><code>.dime-card</code></td><td>En un <code>&lt;article&gt;</code>. 300 × 300 px como máximo, borde de 0,5 px. En una rejilla de tarjetas pegadas, <code>border: 0; outline: 1px solid var(--color-border-default);</code> sin <code>outline-offset</code>: la tarjeta es posicionada y tiene fondo, así que tapa el contorno de la anterior y el borde compartido mide 1 px en cualquier pantalla. Con 0,5 + 0,5 px, o con <code>outline-offset: -0.5px</code>, se ve de 2 px en pantallas 1x (comprobado en la web, 02-12-2026).</td></tr>
     <tr><td><code>.dime-card__image</code></td><td>Imagen decorativa (<code>alt=""</code>).</td></tr>
     <tr><td><code>.dime-card__image--placeholder</code></td><td>Placeholder estándar: gris con un icono de imagen.</td></tr>
     <tr><td><code>.dime-card__lock</code></td><td>Contenedor del candado (<code>aria-hidden</code>): la protección la dice el enlace. Dentro, un <code>.dime-tooltip-host</code> con el icono y un <code>.dime-tooltip.dime-tooltip--left</code> decorativo.</td></tr>

@@ -63,7 +63,7 @@ Matriz de la fase 1 (21-11-2026): refleja lo que se sabía entonces. Las filas �
 | Anatomía | Título + frase + Links + Button + Divider + copyright | LinkedIn y CTA verificados | — | — | confirmado |
 | Encabezado | "Let’s talk!" en `Display / bold` | web no verificada | 1.3.1, 2.4.6: ¿es un `<h2>`? | — | falta decisión (3) |
 | CTA | Button "Get in touch" | "Let's talk", `<a href="mailto:">` (`button.md`) | Enlace con aspecto de botón | — | discrepancia (2) |
-| Enlaces externos | LinkedIn, Github | LinkedIn "(opens in a new tab)" | Aviso de pestaña nueva en el nombre (decisión 4 del Link) | — | confirmado para LinkedIn; Github no verificado |
+| Enlaces externos | LinkedIn, Github | LinkedIn "(opens in a new tab)" | Aviso de pestaña nueva en el nombre (decisión 4 del Link) | — | confirmado para LinkedIn y GitHub (02-12-2026: «GitHub (opens in a new tab)», visible en la web) |
 | Estados interactivos | Los de Link y Button | — | — | — | confirmado (heredados) |
 | Copyright | Estilo mixto; truncado en page mobile | web no verificada | — | — | discrepancia (4) |
 | Coherencia entre páginas | home y page | — | 3.2.4: mismos enlaces y nombres en todas | — | confirmado como requisito |
@@ -148,7 +148,7 @@ Estructura de patrón aprobada por Diana: sin Do y don't ni tabla de Properties 
 - Medidas comprobadas en el navegador contra Figma en las 6 variantes: completo 630 · 630 · 648 px y compacto 221 · 313 · 385 px; título, frase, enlaces y botón en las posiciones de Figma.
 - Responde al ancho de su contenedor (container queries), no al de la ventana.
 - Nombres de las variantes en Storybook: «Completo» (Figma `Type=home`) y «Compacto» (`page`), para no nombrar páginas.
-- **Abierto:** el botón de contacto es un `<a href="mailto:">` con un correo de ejemplo; Github se muestra (Figma lo tiene; en la web está oculto de momento).
+- **Abierto:** el botón de contacto es un `<a href="mailto:">` con un correo de ejemplo; Github se muestra (Figma lo tiene). Actualizado 02-12-2026: en la web ya es visible, en la home y en los casos.
 
 ## Nombre y consistencia con Storybook (26-11-2026)
 
@@ -165,5 +165,11 @@ Al migrar el footer a la web (rama `dime-en-la-web`), el contenido quedaba a 240
 ## Márgenes de tablet a 32 px (01-12-2026)
 
 Diana corrige el footer de tablet en Figma: márgenes de 32 px (antes 24 px), como el grid (mobile 24 · tablet 32 · desktop 120). Medido en Figma (`490:2721` y `490:2749`: contenido en x = 32, ancho 705). En Storybook estaba implementado a 24 px: corregido en `nav-footer.css` (tablet `--space-7`; regla de mobile a `--space-6`) y en la documentación (Uso y Código). La web lo refleja en `dime-after-dime.css`.
-- **Pendiente de decisión:** en Figma los enlaces de contacto de tablet y mobile miden 138 × 48 px (Link large) y en Storybook 100 × 40 px (small, desde `7c509fb`). No se ha cambiado.
+- **Pendiente de decisión:** en Figma los enlaces de contacto de tablet y mobile miden 138 × 48 px (Link large) y en Storybook 100 × 40 px (small, desde `7c509fb`). No se ha cambiado. → Resuelto el 02-12-2026 (abajo).
+
+## Enlaces de contacto: large en tablet y mobile (02-12-2026)
+
+**Decisión de Diana:** en desktop los enlaces de contacto son Link small; en tablet y mobile, Link large, igual que el Button, porque ahí se usan con el dedo. Figma ya estaba así y no cambia: desktop `490:2700` y `490:2701` (100 × 40 y 88 × 40); tablet `490:2728`/`2729` y `490:2756`/`2757`, mobile `490:2714`/`2715` (138 × 48 y 120 × 48). El commit `7c509fb` los había pasado a small en todos los anchos, y antes eran large en todos: ninguna de las dos versiones respondía al ancho.
+- **Storybook:** regla en `nav-footer.css` dentro de `@container (max-width: 64rem)` con los valores de `.dime-link--large` (24/32, icono de 28 px). El HTML no cambia (small). Documentado en Uso, Código y Accesibilidad.
+- **Web:** la misma regla por viewport en `dime-after-dime.css`, como el resto del footer.
 

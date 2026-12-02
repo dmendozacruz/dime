@@ -79,7 +79,7 @@ La tarjeta estándar lleva un placeholder: un fondo gris con un icono de imagen.
 - Una tarjeta por caso, con su imagen. Si no hay imagen, el placeholder estándar.
 - Nombre del caso y sus áreas en pocas palabras, y una categoría (Badge).
 - Si el caso está protegido, activa Show lock; el enlace también lo dice en su nombre accesible.
-- Las tarjetas van pegadas en la rejilla: por eso el borde es de 0,5 px.
+- Las tarjetas van pegadas en la rejilla: por eso el borde es de 0,5 px. Dos bordes de 0,5 px solo suman 1 px en pantallas de alta densidad (2x); en una pantalla 1x cada uno se redondea a 1 px y el borde compartido se ve de 2 px. En una rejilla, quita el borde y usa un contorno de 1 px hacia fuera: cada tarjeta tapa el de la anterior y queda un solo píxel (ver Código).
 
 ## Do y don’t
 

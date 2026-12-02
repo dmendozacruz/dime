@@ -1,7 +1,7 @@
 /* Nav Footer · DIME
    Cierre de página con contacto. Figma: página Footer, set Footer (490:2692).
-   Reúne otros componentes: se compone de Link small inverted, Button inverted y Divider
-   inverted. Sin JavaScript.
+   Reúne otros componentes: se compone de Link inverted (small en desktop, large en tablet
+   y mobile), Button inverted y Divider inverted. Sin JavaScript.
    Responde al ancho de SU contenedor (container queries), no al de la ventana: así
    se ven los tres anchos uno junto a otro en la documentación y se comporta igual a
    pantalla completa. Desktop > 1024 px · tablet 769 – 1024 px · mobile ≤ 768 px. */
@@ -194,6 +194,21 @@
   .dime-nav-footer .dime-button .dime-button__icon {
     width: var(--size-24);
     height: var(--size-24);
+  }
+}
+
+/* ---------- Los enlaces de contacto: small en desktop, large en tablet y mobile
+   (Figma 490:2714, 490:2728, 490:2756: 138 × 48 px). Con el dedo, objetivo de 48 px.
+   Mismos valores que .dime-link--large, con el mismo HTML en los tres anchos. */
+@container (max-width: 64rem) {
+  .dime-nav-footer__links .dime-link {
+    font-size: var(--interaction-size-extra-large); /* 24px */
+    line-height: var(--interaction-line-height-extra-large); /* 32px */
+  }
+
+  .dime-nav-footer__links .dime-link__icon {
+    width: var(--size-28);
+    height: var(--size-28);
   }
 }
 

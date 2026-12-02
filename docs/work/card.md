@@ -131,6 +131,11 @@ Set renombrado a `Card`; `focus` → `Focus` (Ulma); 89 espaciados de 32 y 16 li
 
 - **Hover y Focus distintos de Default** (el Label desaparece): intencionado.
 - **Borde de 0,5 px:** intencionado, porque las tarjetas van pegadas; ya ajustado en la web.
+  - **Nota (02-12-2026):** 0,5 + 0,5 px solo da 1 px en pantallas 2x; en 1x se ve 2 px. Tras
+    publicar DIME en la web, The Work mostraba 2 px en los bordes compartidos (la web usaba
+    `outline-offset: -0.5px`, que también da 2 px a 1x, 1,25x, 1,5x y 2x). Arreglado en la web
+    con `outline: 1px` hacia fuera, sin offset (PR #3 del portfolio). Anotado en Uso y Código.
+    El componente no cambia: la regla es para la rejilla.
 - Los gaps de 10 px: el pie con el enlace (padding derecho, arriba y abajo y gap), la fila del candado y el marco de la imagen. En la web el pie lleva `padding-right: 10px`. Pendiente de decidir.
 - Gaps de 10 px → `space/2` (aprobado): pie, fila del candado y marco de la imagen, en las 18 variantes. Sin cambio de tamaño; no queda ningún espaciado suelto en la Card.
 

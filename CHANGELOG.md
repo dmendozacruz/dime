@@ -19,6 +19,12 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Corregido
 
+- **Nav Footer · enlaces de contacto:** Link small en desktop y Link large en tablet y mobile (48 px,
+  se usan con el dedo), como Figma. Desde `7c509fb` eran small en todos los anchos. El HTML no cambia;
+  lo resuelve el CSS del footer por ancho de contenedor. Decisión de Diana (02-12-2026).
+- **Card · rejilla:** nota en Uso y Código: dos bordes de 0,5 px se ven de 2 px en pantallas 1x; en
+  una rejilla de tarjetas pegadas, contorno de 1 px hacia fuera. Sin cambios en el componente (02-12-2026).
+- **Nav Footer · GitHub:** la documentación de trabajo deja de decir que en la web está oculto (02-12-2026).
 - **Nav Footer · márgenes de tablet:** 32 px (antes 24 px) en la home y en el compacto, como el grid de
   tablet y Figma; mobile mantiene 24 px y desktop 120 px. Se añade la regla de mobile en el CSS para que
   no herede el margen de tablet. **Layout y grid:** altos de header actualizados (60 px en tablet y

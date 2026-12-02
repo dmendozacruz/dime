@@ -44,7 +44,7 @@ HTML y CSS, sin JavaScript y sin web component propio. Usa las clases de Link, B
     <tr><td><code>.dime-nav-footer__top</code></td><td>Título y frase.</td></tr>
     <tr><td><code>.dime-nav-footer__title</code> · <code>__lead</code></td><td>Título (<code>&lt;h2&gt;</code>) y frase.</td></tr>
     <tr><td><code>.dime-nav-footer__actions</code></td><td>Fila de enlaces y botón.</td></tr>
-    <tr><td><code>.dime-nav-footer__links</code></td><td>Lista (<code>&lt;ul role="list"&gt;</code>) de <code>.dime-link.dime-link--inverted</code> (tamaño small / medium, 16px).</td></tr>
+    <tr><td><code>.dime-nav-footer__links</code></td><td>Lista (<code>&lt;ul role="list"&gt;</code>) de <code>.dime-link.dime-link--inverted</code>: small (16/24) en desktop; en tablet y mobile el CSS del footer les da el tamaño de large (24/32, 48 px de alto), sin cambiar el HTML.</td></tr>
     <tr><td><code>.dime-nav-footer__cta</code></td><td>Contiene un <code>.dime-button.dime-button--inverted</code> en un <code>&lt;a href="mailto:…"&gt;</code>.</td></tr>
     <tr><td><code>.dime-nav-footer__copy</code></td><td>Copyright; el nombre va en <code>&lt;strong&gt;</code>.</td></tr>
   </tbody>
@@ -54,7 +54,7 @@ HTML y CSS, sin JavaScript y sin web component propio. Usa las clases de Link, B
 
 El CSS usa **container queries** (`@container`), no media queries: el footer responde al ancho de su contenedor. Así a pantalla completa se comporta igual que con la ventana y, en la documentación, se ven los tres anchos uno junto a otro.
 
-- **Tablet (hasta 1024 px, `@container (max-width: 64rem)`):** márgenes de 32 px, título de 48 px (40 px en el compacto, que pasa arriba), frase de 24/32, y el Button pasa a large.
+- **Tablet (hasta 1024 px, `@container (max-width: 64rem)`):** márgenes de 32 px, título de 48 px (40 px en el compacto, que pasa arriba), frase de 24/32, y los enlaces de contacto y el Button pasan a large.
 - **Mobile (hasta 768 px, `@container (max-width: 48rem)`):** márgenes de 24 px, enlaces y botón apilados, Button a todo el ancho, copyright centrado y alto mínimo de 648 px.
 - El HTML es el mismo en los tres anchos.
 
