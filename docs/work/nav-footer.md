@@ -29,7 +29,7 @@
   - Contenido (home desktop): título "Let’s talk!" (`Display / bold`), frase
     "If you think we can build something great together, feel free to reach
     out." (oculta en page mobile), dos `Link` large inverted ("LinkedIn",
-    "Github", icono `link right`), `Button` small inverted "Get in touch" con
+    "GitHub", icono `link right`), `Button` small inverted "Get in touch" con
     flecha, `Divider / Type=inverse` y "© 2026 Diana Mendoza · Made with Claude
     Code". En **page mobile** el texto es "© 2026 Diana Mendoza · Made with
     Claude" (falta "Code").
@@ -63,7 +63,7 @@ Matriz de la fase 1 (21-11-2026): refleja lo que se sabía entonces. Las filas �
 | Anatomía | Título + frase + Links + Button + Divider + copyright | LinkedIn y CTA verificados | — | — | confirmado |
 | Encabezado | "Let’s talk!" en `Display / bold` | web no verificada | 1.3.1, 2.4.6: ¿es un `<h2>`? | — | falta decisión (3) |
 | CTA | Button "Get in touch" | "Let's talk", `<a href="mailto:">` (`button.md`) | Enlace con aspecto de botón | — | discrepancia (2) |
-| Enlaces externos | LinkedIn, Github | LinkedIn "(opens in a new tab)" | Aviso de pestaña nueva en el nombre (decisión 4 del Link) | — | confirmado para LinkedIn y GitHub (02-12-2026: «GitHub (opens in a new tab)», visible en la web) |
+| Enlaces externos | LinkedIn, GitHub | LinkedIn "(opens in a new tab)" | Aviso de pestaña nueva en el nombre (decisión 4 del Link) | — | confirmado para LinkedIn y GitHub (02-12-2026: «GitHub (opens in a new tab)», visible en la web) |
 | Estados interactivos | Los de Link y Button | — | — | — | confirmado (heredados) |
 | Copyright | Estilo mixto; truncado en page mobile | web no verificada | — | — | discrepancia (4) |
 | Coherencia entre páginas | home y page | — | 3.2.4: mismos enlaces y nombres en todas | — | confirmado como requisito |
@@ -148,7 +148,7 @@ Estructura de patrón aprobada por Diana: sin Do y don't ni tabla de Properties 
 - Medidas comprobadas en el navegador contra Figma en las 6 variantes: completo 630 · 630 · 648 px y compacto 221 · 313 · 385 px; título, frase, enlaces y botón en las posiciones de Figma.
 - Responde al ancho de su contenedor (container queries), no al de la ventana.
 - Nombres de las variantes en Storybook: «Completo» (Figma `Type=home`) y «Compacto» (`page`), para no nombrar páginas.
-- **Abierto:** el botón de contacto es un `<a href="mailto:">` con un correo de ejemplo; Github se muestra (Figma lo tiene). Actualizado 02-12-2026: en la web ya es visible, en la home y en los casos.
+- **Abierto:** el botón de contacto es un `<a href="mailto:">` con un correo de ejemplo; GitHub se muestra (Figma lo tiene). Actualizado 02-12-2026: en la web ya es visible, en la home y en los casos.
 
 ## Nombre y consistencia con Storybook (26-11-2026)
 

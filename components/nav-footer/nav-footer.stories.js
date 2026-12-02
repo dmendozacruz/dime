@@ -22,7 +22,7 @@ export const footerHTML = ({ type = "home", showGithub = true } = {}) => {
     <div class="dime-nav-footer__actions">
       <ul class="dime-nav-footer__links" role="list">
         ${link("LinkedIn", "LinkedIn (opens in a new tab)")}
-        ${showGithub ? link("Github", "Github (opens in a new tab)") : ""}
+        ${showGithub ? link("GitHub", "GitHub (opens in a new tab)") : ""}
       </ul>
       <div class="dime-nav-footer__cta">${buttonHTML({ text: "Get in touch", as: "a", href: "mailto:hello@example.com", size: "small", width: "default", inverted: true, showIcon: true })}</div>
     </div>
@@ -42,7 +42,7 @@ export default {
   args: { type: "home", showGithub: true },
   argTypes: {
     type: { name: "Type", control: "inline-radio", options: ["home", "page"], description: "home: completo, con frase. page: compacto." },
-    showGithub: { name: "Github", control: "boolean", description: "Segundo enlace de contacto." },
+    showGithub: { name: "GitHub", control: "boolean", description: "Segundo enlace de contacto." },
   },
   parameters: { a11y: { test: "error" }, layout: "fullscreen" },
 };
@@ -65,7 +65,7 @@ export const Keyboard = {
     await userEvent.tab();
     await expect(canvas.getByRole("link", { name: "LinkedIn (opens in a new tab)" })).toHaveFocus();
     await userEvent.tab();
-    await expect(canvas.getByRole("link", { name: "Github (opens in a new tab)" })).toHaveFocus();
+    await expect(canvas.getByRole("link", { name: "GitHub (opens in a new tab)" })).toHaveFocus();
     await userEvent.tab();
     await expect(canvas.getByRole("link", { name: "Get in touch" })).toHaveFocus();
   },
