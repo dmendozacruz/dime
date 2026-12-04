@@ -19,6 +19,9 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Corregido
 
+- **Process list · relleno al hacer scroll:** la punta del relleno va fija al 60 % de la ventana y cada punto se rellena
+  cuando su título cruza esa línea. Antes el progreso se repartía a lo largo de toda la lista y, con pasos altos, el
+  punto se encendía lejos de su título. Sin cambios de CSS ni de HTML (04-12-2026).
 - **Nav Footer · enlaces de contacto:** Link small en desktop y Link large en tablet y mobile (48 px,
   se usan con el dedo), como Figma. Desde `7c509fb` eran small en todos los anchos. El HTML no cambia;
   lo resuelve el CSS del footer por ancho de contenedor. Decisión de Diana (02-12-2026).

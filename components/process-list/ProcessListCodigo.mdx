@@ -36,7 +36,7 @@ Web component en light DOM (D-017): `<dime-process-list>` envuelve la lista orde
 
 ### Relleno al hacer scroll
 
-Baja por la página para ver cómo se rellenan la línea y los puntos. Los pasos con más texto no desalinean el resto: cada punto se rellena cuando el relleno llega a su título.
+Baja por la página para ver cómo se rellenan la línea y los puntos. Los pasos con más texto no desalinean el resto: cada punto se rellena cuando su título llega al 60 % de la ventana.
 
 <Canvas of={Stories.Scroll} sourceState="shown" />
 
@@ -73,7 +73,7 @@ Baja por la página para ver cómo se rellenan la línea y los puntos. Los pasos
 
 `<dime-process-list>` (`components/process-list/process-list.js`, registrado en `components/index.js`):
 
-- Mide el centro del título de cada paso y calcula el progreso con la posición de la lista en la ventana, con `requestAnimationFrame` y un solo listener pasivo de scroll.
+- Mide el centro del título de cada paso. La punta del relleno va fija al 60 % de la ventana desde arriba: cada punto se rellena cuando su título cruza esa línea, mida lo que mida la lista. Usa `requestAnimationFrame` y un solo listener pasivo de scroll.
 - Recalcula al cambiar el tamaño de la ventana y cuando termina de cargar la fuente, que mueve los títulos.
 - Con `prefers-reduced-motion: reduce` no escucha el scroll: pone todos los pasos como alcanzados y las líneas llenas.
 - No cambia el HTML ni el orden: solo atributos y una variable CSS.
@@ -81,3 +81,4 @@ Baja por la página para ver cómo se rellenan la línea y los puntos. Los pasos
 ## Historial
 
 - 25-11-2026: primera versión en Storybook, a partir de Process list item (`401:1410`) y Process list step (`401:1379`).
+- 04-12-2026: la punta del relleno va fija al 60 % de la ventana; cada punto se rellena cuando su título cruza esa línea.

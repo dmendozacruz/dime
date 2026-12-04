@@ -3,12 +3,17 @@
 // que va la persona. Es solo visual: los pasos y su orden ya están en el HTML y la
 // línea y los puntos son decorativos (aria-hidden).
 //
-// Mide el centro del título de cada paso, que es donde está su punto, y calcula el
-// progreso con la posición de la lista en la ventana. Cada paso recibe:
+// Mide el centro del título de cada paso, que es donde está su punto. La punta del
+// relleno va siempre a la misma altura de la ventana (el 60 % desde arriba), así que
+// cada punto se rellena justo cuando su título llega ahí, mida lo que mida la lista
+// y cada paso. Cada paso recibe:
 //   · data-reached  cuando el progreso ha llegado a su punto
 //   · --dime-fill   (0 a 1) lo que lleva relleno su tramo de línea hasta el paso siguiente
 // Con "reducir movimiento" no hay animación: todo aparece relleno.
 import { define } from "../shared/define.js";
+
+/** Altura de la ventana, desde arriba, a la que va la punta del relleno (60 %). */
+const REACH_LINE = 0.6;
 
 export class DimeProcessList extends HTMLElement {
   connectedCallback() {
@@ -56,20 +61,16 @@ export class DimeProcessList extends HTMLElement {
     });
   }
 
-  /** Progreso de 0 a 1: empieza cuando la lista asoma por abajo y acaba cuando su último paso está hacia la mitad de la ventana. */
-  _progress() {
+  /** Distancia del primer punto a la línea fija de la ventana (REACH_LINE): negativa
+   *  mientras el primer título aún no ha llegado a ella. */
+  _reach() {
     const listTop = this._list.getBoundingClientRect().top;
-    const vh = window.innerHeight;
-    const lastOffset = this._centers[this._centers.length - 1];
-    const start = vh * 0.4;
-    const end = vh * 0.6 + lastOffset;
-    return Math.min(1, Math.max(0, (vh - listTop - start) / (end - start)));
+    return window.innerHeight * REACH_LINE - listTop - this._centers[0];
   }
 
   _update() {
     const first = this._centers[0];
-    const span = this._centers[this._centers.length - 1] - first || 1;
-    const reach = this._progress() * span; // distancia recorrida desde el primer punto
+    const reach = this._reach();
     this._items.forEach((item, i) => {
       const from = this._centers[i] - first;
       const to = i < this._items.length - 1 ? this._centers[i + 1] - first : from;
