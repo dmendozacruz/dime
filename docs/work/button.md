@@ -106,3 +106,10 @@ Hecha mientras Diana no estaba (le pidió seguir con el resto tras revisar el Li
   - **Active del Button:** igual que Default, por decisión de Diana. No se ve cambio al pulsar.
 - Pendiente manual: VoiceOver y dispositivo real (el Button back al tocar, sin hover).
 - **Texto largo (26-11-2026):** se quita la story «Texto largo» (un botón que baja a dos líneas es un mal uso) y pasa a la sección Do y don’t de la página de Uso, con la recomendación de texto corto en una sola línea.
+
+## Icon button · línea fina en el foco (04-12-2026, aprobado por Diana)
+
+- Visto por Diana en Uso › Estados: en la muestra Focus del icon button, sobre el panel gris, aparecía una circunferencia fina y punteada en el borde del botón, dentro del hueco blanco. Desaparecía en hover.
+- Causa: las tres sombras del anillo empiezan en el borde del botón. En el píxel suavizado de la curva la sombra blanca no cubre del todo y asoma la oscura de debajo. Solo se ve en el icon button porque su fondo es transparente; en Button y Button back el relleno oscuro lo disimula. En hover, el fondo gris tapa el borde.
+- Arreglo: `outline: 2px solid var(--dime-focus-gap)` con `outline-offset: -1px` en `.dime-icon-button:focus-visible` y en la muestra forzada de `blocks.css`. El contorno se pinta encima de las sombras y tapa el borde. El hueco se ve 1 px más ancho por dentro; el anillo oscuro y el amarillo no cambian. En alto contraste el navegador pinta el contorno con su color de sistema (allí `outline-offset` vuelve a 0).
+- Medido en Chromium a 2x (luminancia mínima dentro del hueco, 255 = blanco limpio): antes 184; con una sombra `inset` de 1 px, 215 (seguía asomando); con el contorno, 247. Se descartó dar al botón fondo del color del hueco (255) porque cambia su aspecto en reposo con foco.

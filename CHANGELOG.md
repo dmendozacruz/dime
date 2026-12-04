@@ -19,6 +19,9 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Corregido
 
+- **Icon button · foco:** un contorno del color del hueco, 1 px por dentro, tapa el borde del círculo. Con el fondo
+  transparente sobre gris, el suavizado dejaba ver una línea fina oscura dentro del hueco blanco (desaparecía en hover).
+  El anillo sigue igual: 2 px de hueco, 2 px oscuro y 2 px amarillo (D-027) (04-12-2026).
 - **Process list · relleno al hacer scroll:** la punta del relleno va fija al 60 % de la ventana y cada punto se rellena
   cuando su título cruza esa línea. Antes el progreso se repartía a lo largo de toda la lista y, con pasos altos, el
   punto se encendía lejos de su título. Sin cambios de CSS ni de HTML (04-12-2026).

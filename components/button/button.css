@@ -114,7 +114,11 @@
 }
 
 .dime-icon-button:focus-visible {
-  outline: 2px solid transparent; /* alto contraste: el navegador dibuja su propio contorno */
+  /* El contorno, del color del hueco y 1 px por dentro, tapa el borde del círculo: con el
+     fondo transparente, el suavizado de las sombras dejaba asomar el anillo oscuro como una
+     línea fina. En alto contraste el navegador lo pinta con su color de sistema. */
+  outline: 2px solid var(--dime-focus-gap, var(--color-background-default));
+  outline-offset: -1px;
   box-shadow: 0 0 0 2px var(--dime-focus-gap, var(--color-background-default)), 0 0 0 4px var(--color-focus-ring-inner), 0 0 0 6px var(--color-focus-ring);
 }
 
@@ -226,5 +230,9 @@
   .dime-icon-button,
   .dime-button-back {
     border: 1px solid ButtonText;
+  }
+
+  .dime-icon-button:focus-visible {
+    outline-offset: 0;
   }
 }

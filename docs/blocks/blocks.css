@@ -894,6 +894,12 @@
   box-shadow: 0 0 0 2px var(--dime-focus-gap, var(--color-background-default)), 0 0 0 4px var(--color-focus-ring-inner), 0 0 0 6px var(--color-focus-ring);
 }
 
+/* Igual que .dime-icon-button:focus-visible: el contorno 1 px por dentro tapa el borde. */
+.dime-states [data-demo="focus"] .dime-icon-button {
+  outline: 2px solid var(--dime-focus-gap, var(--color-background-default));
+  outline-offset: -1px;
+}
+
 .dime-states [data-demo="hover"] .dime-icon-button {
   background: var(--color-background-subtle);
 }
