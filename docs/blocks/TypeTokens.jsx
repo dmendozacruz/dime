@@ -127,3 +127,61 @@ export function InteractionTokens() {
     </List>
   );
 }
+
+// Pares de tokens entre los que interpola un título fluido: [estilo, token mínimo, token máximo].
+const FLUID_PAIRS = [
+  ["Display", "heading-s", "display"],
+  ["Heading/Large", "heading-m", "heading-l"],
+  ["Heading/Small", "subheading", "heading-s"],
+];
+const fluidSize = (min, max) =>
+  `calc(var(--font-size-${min}) + (var(--font-size-${max}) - var(--font-size-${min})) * var(--fluid-progress))`;
+const fluidLine = (min, max) =>
+  `calc(var(--line-height-${min}) + (var(--line-height-${max}) - var(--line-height-${min})) * var(--fluid-progress))`;
+
+/** Títulos fluidos: muestra cada par de tokens y el tamaño que tiene ahora según el ancho de la ventana. */
+export function FluidTypography() {
+  const refs = React.useRef([]);
+  const [now, setNow] = React.useState({ width: 0, sizes: [] });
+  React.useEffect(() => {
+    const read = () =>
+      setNow({
+        width: window.innerWidth,
+        sizes: refs.current.map((el) => (el ? parseFloat(getComputedStyle(el).fontSize) : 0)),
+      });
+    read();
+    window.addEventListener("resize", read);
+    return () => window.removeEventListener("resize", read);
+  }, []);
+  const px = (token) => meta.typography.find((t) => t.css === `--font-size-${token}`)?.px;
+  return (
+    <>
+      <p className="dime-token__desc">
+        Ancho de la ventana: <strong>{now.width || "–"} px</strong>. Redimensiónala entre {meta.fluid.from} y {meta.fluid.to} px para ver cómo crece cada título.
+      </p>
+      <List>
+        {FLUID_PAIRS.map(([name, min, max], i) => (
+          <Row
+            key={name}
+            example={
+              <span
+                ref={(el) => (refs.current[i] = el)}
+                style={{ fontSize: fluidSize(min, max), lineHeight: fluidLine(min, max), fontWeight: 700 }}
+              >
+                Aa
+              </span>
+            }
+            raw={`${px(min)} → ${px(max)} px · ahora ${now.sizes[i] ? now.sizes[i].toFixed(1) : "–"} px`}
+            name={name}
+            code={`--font-size-${min} → --font-size-${max}`}
+            copy={fluidSize(min, max)}
+          >
+            <p className="dime-token__desc">
+              Entre <code>var(--font-size-{min})</code> y <code>var(--font-size-{max})</code>, con el interlineado de <code>var(--line-height-{min})</code> a <code>var(--line-height-{max})</code>.
+            </p>
+          </Row>
+        ))}
+      </List>
+    </>
+  );
+}

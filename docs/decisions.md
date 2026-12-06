@@ -2,7 +2,9 @@
 
 Decisiones globales de DIME y su porqué. Las de un componente concreto van en
 `docs/work/[componente].md`. Formato: fecha, decisión, motivo y consecuencias.
-Una decisión no se borra: si cambia, se añade otra que la sustituye.
+Si una decisión se actualiza (un dato, una consecuencia que ya se cumplió, el paso de
+una etapa), se corrige en su sitio con la fecha. Solo se añade una decisión nueva
+cuando cambia de rumbo, y la antigua indica cuál la sustituye.
 
 ## D-001 · Figma es la fuente de verdad · 2026-11-11 · precisada por D-018
 
@@ -179,8 +181,8 @@ publica y las pruebas, así que es lo único que no puede desalinearse del códi
 Y hay cosas que se piensan mejor diseñando y otras que solo se resuelven escribiendo
 código: obligar a pasar siempre por Figma, o siempre por el código, frena el trabajo.
 **Consecuencias:**
-- Mientras tanto, manda Figma (D-001). El cambio de etapa se anota aquí cuando todo
-  esté volcado en Storybook.
+- **Desde el 06-12-2026 Storybook es la fuente de verdad:** todo está volcado en él.
+  Hasta entonces mandaba Figma (D-001).
 - Cada cambio se anota en el `CHANGELOG.md` y se vuelca en Storybook (el volcado de
   Figma regenera los tokens; un cambio en código se documenta en su página).
 - Si Figma y Storybook discrepan y no está claro cuál es el cambio nuevo, se pregunta.
@@ -212,8 +214,8 @@ movimiento» no se mueve.
 **Motivo:** pasados los 5 s, el criterio pide un control para pausar, y un botón
 decorativo no debería necesitarlo.
 **Consecuencia:** si algún componente necesita movimiento continuo, lleva un
-control de pausa y se anota aquí. La web hoy rebota sin parar (6 px) y se corrige
-cuando adopte el componente.
+control de pausa y se anota aquí. La web ya usa el componente y rebota 3 veces
+(actualizado 06-12-2026).
 
 ## D-021 · Tablet y mobile se documentan en Código y Accesibilidad · 2026-11-26
 
@@ -272,7 +274,8 @@ descargarla desde él.
 **Decisión:** `npm run gate` es la comprobación que decide si algo se sube: los
 tokens generados coinciden con Figma, cada componente tiene sus páginas y su nodo de
 Figma, cada story pasa sus pruebas en un navegador real (interacción y axe) y
-Storybook se construye. Una integración continua lo ejecuta en cada pull request.
+Storybook se construye. Una integración continua lo ejecuta en cada pull request y en
+cada push a `main`.
 **Motivo:** las pruebas existían pero no se ejecutaban solas: una prueba de teclado
 del Accordion llevaba fallando sin que nadie lo viera.
 **Consecuencias:**
@@ -285,8 +288,8 @@ del Accordion llevaba fallando sin que nadie lo viera.
 
 **Precisa** D-012.
 **Decisión:** DIME lleva versión semántica, en `package.json`, y la cabecera de
-Storybook la muestra. El `CHANGELOG.md` va por versión. Mientras el sistema crezca
-y la web no lo consuma, la versión es `0.x`.
+Storybook la muestra. El `CHANGELOG.md` va por versión. Mientras el sistema crezca,
+la versión es `0.x`; la web ya lo consume, fijado a un commit (actualizado 06-12-2026).
 **Motivo:** que quede constancia de cómo evoluciona: qué se añade, qué cambia y qué
 se corrige en cada versión.
 **Consecuencia:** al publicar una versión, lo de «Sin publicar» pasa a la nueva
@@ -329,4 +332,32 @@ su etiqueta y el estado se escribe una sola vez, en el componente.
   el token).
 - Los iconos de varios colores no entran en este criterio: llevan sus colores dentro y
   no se tokenizan.
+
+## D-029 · Tipografía fluida entre mobile y desktop · 2026-12-07
+
+**Decisión:** un título que es más pequeño en mobile que en desktop no salta de uno a
+otro en un punto de ruptura: crece con el ancho de la ventana entre 768 px (tamaño
+mobile) y 1280 px (tamaño desktop). Los dos extremos son tokens que ya existen
+(Display entre Heading/Small y Display; Heading/Large entre Heading/Medium y
+Heading/Large; Heading/Small entre Subheading y Heading/Small). Solo se añade un token,
+`--fluid-progress`, un número de 0 a 1 que mide cuánto de ese tramo ha recorrido la
+ventana.
+**Fórmula:** `calc(var(--min) + (var(--max) - var(--min)) * var(--fluid-progress))`, y
+el progreso es `clamp(0, tan(atan2(100vw - 768px, 512px)), 1)`.
+**Motivo:** el progreso se mide en px y los tamaños van en rem. Con el tamaño de letra
+del navegador al 200 %, los títulos se duplican igual que los fijos (D-006). Un `clamp()`
+con `vw` (lo que generan las herramientas habituales) solo crecía entre ×1,4 y ×1,8,
+porque el `vw` no responde a ese ajuste. Decisión de Diana: prefiere la que incluye a
+quien amplía el texto.
+**Consecuencias:**
+- Por debajo de 768 px y desde 1280 px el título vale lo mismo que antes: los extremos
+  no cambian.
+- Un título que mide lo mismo en mobile y en desktop (por ejemplo Heading/Medium, 40 px)
+  no se hace fluido: no hay nada que interpolar.
+- El interlineado interpola igual, entre los tokens de interlineado de cada extremo.
+- `--fluid-progress` no viene de Figma: lo escribe `scripts/build-tokens.mjs` (el rango
+  768 → 1280 px está en una sola constante) y los tamaños se siguen definiendo en Figma.
+- Probado con el mismo resultado en Chromium, Firefox y WebKit. Si un navegador no
+  entendiera `tan(atan2())`, la propiedad se descarta y el título toma el tamaño del
+  elemento padre: no hay valor de respaldo.
 

@@ -41,7 +41,7 @@ El orden y el alcance de cada fuente están en [`AGENTS.md`](../AGENTS.md). Resu
 
 | Para qué | Fuente |
 | --- | --- |
-| Lo visual: tokens, componentes, variantes y estados | **Figma**, la librería DIME. Es el punto de partida; cuando todo esté volcado, Storybook pasa a ser la fuente de verdad (D-018). |
+| Lo visual: tokens, componentes, variantes y estados | **Storybook**, fuente de verdad desde el 06-12-2026 (D-018). Lo que se diseña en la librería DIME de Figma se vuelca en él. |
 | Los criterios de accesibilidad | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C), nivel AA. |
 | Roles, estados y propiedades ARIA | [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.2/) y [ARIA in HTML](https://www.w3.org/TR/html-aria/) (W3C): qué ARIA se permite en cada elemento. |
 | El comportamiento accesible de cada patrón (teclado, foco, anuncios) | [ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/patterns/) (W3C) y React Aria, como referencias; no son dependencias. |

@@ -163,4 +163,7 @@
 
   /* Desenfoque (backdrop-filter) */
   --blur-header: blur(4.15px);
+
+  /* Tipografía fluida: 0 hasta 768px de ancho, 1 desde 1280px */
+  --fluid-progress: clamp(0, tan(atan2(100vw - 768px, 512px)), 1);
 }

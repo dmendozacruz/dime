@@ -79,6 +79,13 @@ const effects = src.effects.filter((e) => !isBlur(e)).map(([name, layers]) => ({
 // para el header da 4.15px: el radio de Figma se divide entre dos. Se usa como backdrop-filter.
 const blurs = src.effects.filter(isBlur).map(([name, [[, radius]]]) => ({ name, css: `--${slug(name)}`, value: `blur(${+(radius / 2).toFixed(2)}px)` }));
 
+// Tipografía fluida (D-029): no viene de Figma. Los títulos que cambian de tamaño entre mobile y
+// desktop interpolan entre dos tokens existentes con este progreso (0 hasta FROM, 1 desde TO).
+// Se mide en px y los tamaños van en rem, así el texto ampliado en el navegador escala igual
+// que los tamaños fijos (un clamp con vw no lo hace).
+const FLUID = { from: 768, to: 1280 };
+const fluid = { css: "--fluid-progress", value: `clamp(0, tan(atan2(100vw - ${FLUID.from}px, ${FLUID.to - FLUID.from}px)), 1)`, ...FLUID };
+
 // ---------- tokens.css
 let css = `/* DIME — design tokens. Generado por scripts/build-tokens.mjs desde Figma.\n   No editar a mano: cambia Figma y ejecuta \`npm run tokens\`. */\n\n:root {\n`;
 for (const [title, test] of groups) {
@@ -90,6 +97,7 @@ css += "  /* Elevación */\n";
 for (const e of effects) css += `  ${e.css}: ${e.value};\n`;
 css += "\n  /* Desenfoque (backdrop-filter) */\n";
 for (const b of blurs) css += `  ${b.css}: ${b.value};\n`;
+css += `\n  /* Tipografía fluida: 0 hasta ${fluid.from}px de ancho, 1 desde ${fluid.to}px */\n  ${fluid.css}: ${fluid.value};\n`;
 css += "}\n";
 writeFileSync(new URL("tokens.css", root), css);
 
@@ -143,6 +151,7 @@ for (const v of vars) {
 }
 for (const e of effects) put(e.css.slice(2).split("-"), { $type: "shadow", $value: e.value, $extensions: { figma: e.name } });
 for (const b of blurs) put(b.css.slice(2).split("-"), { $value: b.value, $extensions: { figma: b.name, dime: "backdrop-filter" } });
+put(fluid.css.slice(2).split("-"), { $value: fluid.value, $extensions: { dime: "fluid-typography", from: `${fluid.from}px`, to: `${fluid.to}px` } });
 writeFileSync(new URL("tokens.json", root), JSON.stringify(w3c, null, 2) + "\n");
 
 // ---------- tokens.meta.json (para las páginas de Storybook)
@@ -169,6 +178,7 @@ const meta = {
   textStyles,
   effects: effects.map((e) => ({ ...e, description: descriptions[e.css] ?? "" })),
   blurs: blurs.map((b) => ({ ...b, description: descriptions[b.css] ?? "" })),
+  fluid,
 };
 writeFileSync(new URL("tokens.meta.json", root), JSON.stringify(meta, null, 2) + "\n");
 

@@ -83,8 +83,8 @@ Tras la confirmación, con fechas absolutas (nunca "hoy" o "ayer"):
 - Si habrá implementación → una única nota en `docs/work/<cambio>.md` con
   objetivo, evidencia, decisiones, dudas, plan y validación.
 - Decisión global, difícil de revertir o fruto de un trade-off real → nueva
-  entrada `D-0xx` en `docs/decisions.md`. Se añade, no se reescribe: si una
-  decisión cambia, se añade otra que la sustituye.
+  entrada `D-0xx` en `docs/decisions.md`. Si una decisión solo se actualiza, se
+  corrige en su sitio con la fecha; si cambia de rumbo, se añade otra que la sustituye.
 
 ## 5. Planificar y ejecutar
 

@@ -28,11 +28,9 @@ Code, Cursor, una sesión en la nube…), antes de tocar nada:
 
 ## Fuentes de verdad
 
-1. **Figma (librería DIME)** gobierna lo visual: tokens, componentes, variantes y
-   estados. Archivo `HUTWjaHvtErDoUZoUnDTLd`. Ver
-   [`docs/figma-evidence.md`](docs/figma-evidence.md).
-   Es el punto de partida: cuando todo esté volcado en Storybook, Storybook pasa a
-   ser la fuente de verdad y lo nuevo (de Figma o de código) se vuelca en él (D-018).
+1. **Storybook** es la fuente de verdad desde el 06-12-2026 (D-018): lo nuevo, nazca en
+   Figma (librería DIME, archivo `HUTWjaHvtErDoUZoUnDTLd`, ver
+   [`docs/figma-evidence.md`](docs/figma-evidence.md)) o en código, se vuelca en él.
 2. **[`CONTEXT.md`](CONTEXT.md)** gobierna el vocabulario.
 3. **[`docs/design-system-map.md`](docs/design-system-map.md)** registra las capas,
    el inventario de componentes y su estado en Figma, Storybook y la web.

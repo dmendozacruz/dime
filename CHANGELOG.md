@@ -11,15 +11,24 @@ lo hecho hasta la 0.1.0, con los ids de Figma, está en
 Lo que cambie a partir de ahora va aquí y, al publicarlo, pasa a una versión
 nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
-### Añadido
-
-- **Iconos `chevron left` y `chevron right`** en el set `Icons` de Figma (3 tamaños) y en `public/icons` (06-12-2026). Ya son 24 tipos. La web los recibe al subir la versión de DIME que fija.
-
 ### Pendiente
 
 - Tras migrar la web: ampliar documentación de componentes (overview, variantes, ubicación,
   histórico, animación accesible, entradas, zoom/reflow, patrones de escritura). Ver
   `docs/work/README.md`.
+
+### Añadido
+
+- **Tipografía fluida:** token `--fluid-progress` (0 hasta 768 px, 1 desde 1280 px) para que un título crezca entre su tamaño mobile y su tamaño desktop, sin saltos y escalando con el texto ampliado del navegador (D-029). Sección nueva en Tipografía; los tamaños siguen siendo los de Figma (07-12-2026).
+- **Iconos `chevron left` y `chevron right`** en el set `Icons` de Figma (3 tamaños) y en `public/icons` (06-12-2026). Ya son 24 tipos. La web los recibe al subir la versión de DIME que fija.
+
+### Cambiado
+
+- **Nav Header · logo en tablet y mobile:** el enlace del logo mide 44 px de alto (antes 38) para cumplir el área táctil; el dibujo no cambia (06-12-2026).
+
+- **Fuente de verdad:** Storybook pasa a serlo (D-018), con todo volcado (06-12-2026).
+- **Decisiones:** una decisión que solo se actualiza se corrige en su sitio con la fecha; solo se añade otra cuando cambia de rumbo. D-020, D-025 y D-026 actualizadas (06-12-2026).
+- **Alert · espacio entre icono y texto:** de 12 px (`--space-3`) a 8 px (`--space-2`), como en Figma (06-12-2026).
 
 ### Corregido
 

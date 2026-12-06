@@ -1,5 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { TextStyles, FontSizes, LineHeights, FontWeights, FontFamily, InteractionTokens } from "../blocks/TypeTokens.jsx";
+import { TextStyles, FontSizes, LineHeights, FontWeights, FontFamily, InteractionTokens, FluidTypography } from "../blocks/TypeTokens.jsx";
 
 <Meta title="Foundations/Tipografía" />
 
@@ -85,6 +85,28 @@ Texto de los elementos interactivos: botones, enlaces, pestañas y navegación. 
 ## Interlineado
 
 <LineHeights />
+
+## Tipografía fluida
+
+Algunos títulos son más pequeños en mobile que en desktop. En vez de saltar de un tamaño al otro en un punto de ruptura, crecen con el ancho de la ventana: hasta 768 px valen su tamaño mobile, desde 1280 px su tamaño desktop, y entre medias interpolan. Los dos extremos son tokens que ya existen; solo se añade `--fluid-progress`, un número de 0 a 1 que indica cuánto del tramo ha recorrido la ventana.
+
+<FluidTypography />
+
+```css
+/* «mi-titulo» es un nombre de ejemplo */
+.mi-titulo {
+  font-size: calc(var(--font-size-heading-s) + (var(--font-size-display) - var(--font-size-heading-s)) * var(--fluid-progress));
+  line-height: calc(var(--line-height-heading-s) + (var(--line-height-display) - var(--line-height-heading-s)) * var(--fluid-progress));
+}
+```
+
+### Por qué esta fórmula y no un `clamp()` con `vw`
+
+El progreso se calcula en píxeles y los tamaños van en `rem`. Si la persona sube el tamaño de letra del navegador al 200 %, los títulos se duplican igual que el resto del texto. Un `clamp()` con unidades `vw`, el que generan las herramientas habituales, solo crece entre ×1,4 y ×1,8 en ese caso, porque el `vw` no responde a ese ajuste.
+
+- Por debajo de 768 px y desde 1280 px el tamaño no cambia: es el de mobile y el de desktop.
+- Un título que mide lo mismo en mobile y en desktop (Heading/Medium, 40 px) se queda con su token fijo.
+- Funciona igual en Chromium, Firefox y WebKit. Si un navegador no entendiera la fórmula, el título tomaría el tamaño de su elemento padre.
 
 ## Interacción
 

@@ -23,7 +23,7 @@
   - Variables, todas locales (0 remotas): relleno `feedback/<tipo>/background`,
     borde e icono `feedback/<tipo>/border`, título y contenido
     `feedback/<tipo>/content`; padding `space/5` (20) en los 4 lados, gap
-    `space/3` (12) y `space/1` (4).
+    `space/2` (8) y `space/1` (4).
   - Estilos de texto: título `Body / Large / bold`, contenido
     `Body / Medium / regular`. Ningún texto sin estilo.
   - Cabecera `.Headers` (`443:9160`): **título "Accordion"** (copiado del

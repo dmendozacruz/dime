@@ -127,6 +127,9 @@
   .dime-nav-header__actions .dime-button { display: none; }
 
   .dime-icon-button.dime-nav-header__toggle { display: inline-flex; }
+
+  /* El logo, como el botón del menú, con área táctil de 44 px (el dibujo sigue en 38). */
+  .dime-nav-header__logo { align-items: center; min-height: 2.75rem; }
 }
 
 /* ---------- Mobile (≤ 768 px) */

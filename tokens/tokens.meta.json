@@ -1469,5 +1469,11 @@
       "value": "blur(4.15px)",
       "description": "Desenfoque del fondo del header, sobre background/default al 85 %. Sin soporte o si se pide menos transparencia, el fondo queda sólido."
     }
-  ]
+  ],
+  "fluid": {
+    "css": "--fluid-progress",
+    "value": "clamp(0, tan(atan2(100vw - 768px, 512px)), 1)",
+    "from": 768,
+    "to": 1280
+  }
 }

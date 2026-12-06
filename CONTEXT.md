@@ -12,7 +12,7 @@ y su documentación.
 _Evitar_: UI kit, guía de estilos
 
 **Librería DIME**:
-El archivo de Figma `HUTWjaHvtErDoUZoUnDTLd`. Es la fuente de verdad visual hoy, como punto de partida (D-018: después lo será Storybook).
+El archivo de Figma `HUTWjaHvtErDoUZoUnDTLd`. Fue el punto de partida; desde el 06-12-2026 la fuente de verdad es Storybook (D-018), y lo que se diseña aquí se vuelca en él.
 _Evitar_: el Figma del portfolio, Nuevo portfolio (es otro archivo)
 
 **Foundation**:
