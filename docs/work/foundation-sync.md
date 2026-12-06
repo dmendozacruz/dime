@@ -58,7 +58,7 @@
 
 - **Tokens:** al día con Figma tras la sincronización (140 variables, 26 estilos de texto, 3 sombras, 1 desenfoque). Las páginas Color, Tipografía, Espacio y layout y Primitivos se generan desde `tokens.meta.json`, así que no quedan valores antiguos en ellas.
 - **Nombres antiguos en textos escritos a mano, corregidos:** `border/subtle 2` → `border/subtle` (Color.mdx, `CONTEXT.md`, tema de Storybook), `content/strong` → `content/subtle` (pautas de Storybook, tema), `focus/ring base` → `focus/ring-inner` (`CONTEXT.md`) y el comentario `border/strong` → `border/medium` del borde de los campos del tema (el valor #8c8c8c no cambia). Los colores en hexadecimal del tema coinciden con los tokens.
-- **Iconos exportados (`public/icons`, 22 tipos a 20 px):** los nombres coinciden con la librería, pero **`Size=20, Type=menu.svg` dibuja un «+»** (el error corregido en Figma el 19-11): la librería tiene dos líneas horizontales. **Diana tiene que volver a exportarlo.** Solo están los de 20 px; faltan 24 y 28 si se usan.
+- **Iconos exportados (`public/icons`, 24 tipos a 20 px):** los nombres coinciden con la librería, pero **`Size=20, Type=menu.svg` dibuja un «+»** (el error corregido en Figma el 19-11): la librería tiene dos líneas horizontales. **Diana tiene que volver a exportarlo.** Solo están los de 20 px; faltan 24 y 28 si se usan.
 - **Pendiente en Storybook (sin cambios):** las páginas Iconos y Logos de Foundations y la de Layout y grid siguen sin hacer (⏳ en el mapa).
 
 ## Revisión completa de Foundations (24-11-2026)
@@ -69,7 +69,7 @@
 | Tipografía | 26 estilos | Página Tipografía | **Corregido:** la sección "Button" filtraba estilos que ya no existen (renombrados a `Interaction / …` el 20-11) y salía vacía. Pasa a "Interaction" y muestra los 6 estilos (comprobado en el navegador) |
 | Espacio, tamaños, radios, elevación, desenfoque | Variables y 4 efectos | Página Espacio y layout | ✅ al día (desenfoque añadido hoy) |
 | Layout y grid | 4 estilos de grid: mobile (4 col, gutter 16, margen 24), tablet (8, 16, 32), desktop (12, 24, 120), header desktop (12, 24, 64), con gutter y margen ligados a variables | Sin página (⏳). Los estilos de grid no entran en el volcado | Pendiente: página en Storybook. En la web el gutter del header es 20 (Figma 24) |
-| Iconos | 22 tipos × 3 tamaños (20, 24, 28) | `public/icons`: 22 tipos a 20 px; sin página (⏳) | **`menu` desactualizado** (dibuja un «+»): Diana lo vuelve a exportar. Faltan 24 y 28 si se usan |
+| Iconos | 24 tipos × 3 tamaños (20, 24, 28) | `public/icons`: 24 tipos a 20 px; sin página (⏳) | **`menu` desactualizado** (dibuja un «+»): Diana lo vuelve a exportar. Faltan 24 y 28 si se usan |
 | Logos | `Logo` (6 clientes), `Name Diana`, `brand Asterisk`, `Icon interactive` (Default, hover) | `public/logos`: los 10 archivos; sin página (⏳) | Exportados completos. Nombres de archivo distintos de Figma en `Icon Asterisk.svg` (en Figma `brand Asterisk`) y `state=Default/hover.svg` (`Icon interactive`) |
 
 ## Iconos y logos: exportación y nombres (24-11-2026)
@@ -81,3 +81,5 @@
   - `public/logos/`: `inditex`, `ulma`, `ibercaja`, `santander`, `comunidad-madrid`, `feci`, `name-diana`, `brand-asterisk`, `icon-interactive-default`, `icon-interactive-hover`.
   - Nada del repositorio apuntaba a los nombres antiguos.
 - **Erratas que vienen de Figma**, corregidas en el nombre del archivo: `arrow cicle down` → `arrow-circle-down.svg` y `substract` → `subtract.svg`. Corregidas también en Figma (24-11-2026, aprobado por Diana): `Type` del set `Icons` (`171:18285`) con `arrow circle down` y `subtract` en los 3 tamaños; 66 variantes, ninguna perdida. Las instancias se mantienen.
+
+- **Chevrons añadidos (06-12-2026):** `chevron left` y `chevron right` en el set `Icons` (`171:18285`) × 3 tamaños, clonando las flechas y dejando solo la punta (mismo trazo que `arrow`, centrada en la caja). Solo se añadieron variantes (ids `777:8` a `777:18`); las 66 existentes no se tocaron. SVG de 20 px en `public/icons/chevron-left.svg` y `chevron-right.svg`.

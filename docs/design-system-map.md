@@ -67,7 +67,7 @@ exige.
 | Desenfoque (`--blur-header`) | ✅ 24-11-2026 | ✅ | ✅ mismo valor (`blur(4.15px)`, blanco al 85 %), aún sin token |
 | Radios | ✅ 100 px, sin token (D-013) | ✅ | Pill 100 px; el Badge usa 16 px (pasa a 100 en la fase 4) |
 | Layout y grid | ✅ 4 estilos de grid (mobile 4 col, tablet 8, desktop 12, header desktop 12) | ✅ 26-11-2026 | ✅ (header: gutter 20 en la web, 24 en Figma) |
-| Iconos | ✅ 22 tipos × 3 tamaños (mismo dibujo escalado) | ✅ 26-11-2026; SVG de 20 px en `public/icons/<tipo>.svg` | ✅ |
+| Iconos | ✅ 24 tipos × 3 tamaños (mismo dibujo escalado) | ✅ 26-11-2026; SVG de 20 px en `public/icons/<tipo>.svg` | ✅ |
 | Logos | ✅ | ✅ 26-11-2026 | ✅ |
 
 ## Componentes

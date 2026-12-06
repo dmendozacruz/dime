@@ -11,6 +11,10 @@ lo hecho hasta la 0.1.0, con los ids de Figma, está en
 Lo que cambie a partir de ahora va aquí y, al publicarlo, pasa a una versión
 nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
+### Añadido
+
+- **Iconos `chevron left` y `chevron right`** en el set `Icons` de Figma (3 tamaños) y en `public/icons` (06-12-2026). Ya son 24 tipos. La web los recibe al subir la versión de DIME que fija.
+
 ### Pendiente
 
 - Tras migrar la web: ampliar documentación de componentes (overview, variantes, ubicación,
