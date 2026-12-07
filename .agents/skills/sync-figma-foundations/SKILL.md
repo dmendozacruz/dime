@@ -30,6 +30,35 @@ variable; y todos los estilos de texto y de efecto.
   `textStyles` y `effects` del volcado, no se convierten en variables sueltas.
 - Conservar el canal alfa de los colores (`#ffffff@0`).
 
+### Atajo: comparar por huellas (sin releer todo)
+
+Figma no avisa de qué ha cambiado, así que en lugar de volcar las 170 filas y
+compararlas a mano:
+
+1. Pegar `scripts/figma-read.js` en `use_figma` (con `ONLY = null`): devuelve una
+   huella corta por variable, estilo de texto y efecto. Guardarla en un `huellas.json`
+   fuera del repositorio.
+2. `node scripts/sync-figma.mjs check huellas.json` lista altas, bajas y cambios, y
+   dice qué `ONLY` pedir.
+3. Con ese `ONLY`, ejecutar de nuevo `figma-read.js`: devuelve solo esas filas
+   (`filas.json`).
+4. `node scripts/sync-figma.mjs apply huellas.json filas.json --dry` para ver el
+   resultado; tras la aprobación de Diana, sin `--dry` (actualiza `figma.json`,
+   comprueba que queda igual que Figma y ejecuta `npm run tokens`).
+
+Si Diana dice qué variable ha tocado, se usa igual: `check` confirma si hay algo
+más. Tras aplicar, **reiniciar Storybook y la web**: la web no ve en caliente los
+cambios hechos dentro de `node_modules/dime`.
+
+**Ver el cambio en la web en local sin publicar:** la web (`../mi-portfolio`) lee los
+tokens de `node_modules/dime`, fijado a un commit de DIME. Para previsualizar antes
+de commitear, copiar `tokens/tokens.css`, `typography.css`, `tokens.json` y
+`tokens.meta.json` a `../mi-portfolio/node_modules/dime/tokens/` y reiniciar el
+servidor de la web (puerto 4321). No toca `package.json` y se pierde al reinstalar.
+Para dejarlo definitivo: commit en DIME (lo hace Diana) y subir el pin de la web.
+Si el puerto 6006 está ocupado por otro Storybook, no matarlo sin preguntar: usar
+otro puerto.
+
 ## 3. Comparar sin sobrescribir
 
 Preparar un volcado candidato con el mismo formato y orden que
