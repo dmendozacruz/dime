@@ -2,7 +2,8 @@
 
 **Estado: se publica en GitHub Pages** en <https://dmendozacruz.github.io/dime/>,
 con el workflow `.github/workflows/storybook.yml`. Se despliega en cada push a `main` (y a
-mano desde la pestaña *Actions* con *Run workflow*).
+mano desde la pestaña *Actions* con *Run workflow*), **solo si pasa el gate**: el workflow
+ejecuta primero `gate.yml` y, si falla, sigue publicada la versión anterior.
 
 Decidido el 2026-11-26: GitHub Pages, porque el repositorio es público (en privado necesita
 un plan de pago) y así todo queda en la misma plataforma. Vercel era la opción anterior.

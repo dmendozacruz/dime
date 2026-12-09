@@ -256,7 +256,8 @@ repositorio público.
 **Precisa** D-008.
 **Decisión:** Storybook se publica en GitHub Pages
 (`dmendozacruz.github.io/dime`) con un workflow que lo despliega en
-cada push a `main`. La fuente no se publica: los tokens piden ABC Monument
+cada push a `main`, solo si pasa el gate (actualizado el 2026-12-09: antes
+publicaba aunque el gate fallara). La fuente no se publica: los tokens piden ABC Monument
 Grotesk por su nombre y el sitio se ve con Helvetica Neue o Arial.
 **Motivo:** gratis, en la misma plataforma que el repositorio y sin cuentas
 nuevas. Con la fuente de respaldo el sitio funciona igual y nadie puede

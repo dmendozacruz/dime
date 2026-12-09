@@ -1,12 +1,13 @@
 # La comprobación que decide si algo se puede subir: `npm run gate`.
 # Tokens iguales a Figma, estructura de los componentes, pruebas de las stories
 # (teclado, foco, roles y axe) y build de Storybook.
+# Corre en cada pull request. En los push a main lo llama storybook.yml, que solo
+# publica si pasa.
 name: Gate
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read

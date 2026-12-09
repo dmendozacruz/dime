@@ -25,6 +25,7 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Cambiado
 
+- **Publicación:** Storybook solo se publica si pasa el gate (D-024); si falla, sigue la versión anterior (09-12-2026).
 - **Nav Header · logo en tablet y mobile:** el enlace del logo mide 44 px de alto (antes 38) para cumplir el área táctil; el dibujo no cambia (06-12-2026).
 
 - **Fuente de verdad:** Storybook pasa a serlo (D-018), con todo volcado (06-12-2026).

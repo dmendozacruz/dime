@@ -1,4 +1,4 @@
-# Publica Storybook en GitHub Pages en cada push a main.
+# Publica Storybook en GitHub Pages en cada push a main, solo si pasa el gate.
 # La fuente ABC Monument Grotesk no está en el repositorio (D-008): se quitan las
 # reglas @font-face para que el sitio use la fuente de respaldo sin pedir archivos
 # que no existen.
@@ -19,7 +19,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gate:
+    uses: ./.github/workflows/gate.yml
+
   build:
+    needs: gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
