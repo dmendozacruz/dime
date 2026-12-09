@@ -361,3 +361,22 @@ quien amplía el texto.
   entendiera `tan(atan2())`, la propiedad se descarta y el título toma el tamaño del
   elemento padre: no hay valor de respaldo.
 
+
+## D-030 · Hooks: las reglas que no dependen de la memoria del agente · 2026-12-09
+
+**Decisión:** dos reglas de `AGENTS.md` pasan a comprobarse solas.
+- **Hook de git** (`.githooks/pre-commit`): rechaza el commit si los tokens generados
+  no coinciden con `tokens/source/figma.json`. Vale con cualquier agente y a mano.
+- **Hook de Claude Code** (`.claude/settings.json`): deniega editar los tokens generados
+  y pide confirmación antes de `commit`, `push`, `merge`, `rebase`, `reset --hard`,
+  `branch -D`, `worktree remove` y `clean -f`.
+
+La lógica compartida vive en `scripts/guards/`.
+**Motivo:** Diana alterna a veces de agente; los hooks de cada herramienta solo corren en
+ella, así que lo que se puede comprobar con git se comprueba con git. Cursor no tiene
+hook propio: Diana solo lo está probando.
+**Consecuencias:**
+- Cada clon o equipo nuevo necesita `git config core.hooksPath .githooks`.
+- La confirmación de las órdenes de git solo existe en Claude Code; con otros agentes
+  sigue dependiendo de `AGENTS.md`.
+- El gate (D-025) sigue siendo la comprobación que decide; el hook de git avisa antes.

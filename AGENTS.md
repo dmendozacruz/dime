@@ -11,6 +11,7 @@ variables, nombres de archivo) va en inglés, igual que en la web.
 npm run tokens            # regenera tokens/*.css y tokens/*.json desde tokens/source/figma.json
 npm run storybook         # tokens + Storybook en http://localhost:6006
 npm run build-storybook   # tokens + Storybook estático en storybook-static/
+git config core.hooksPath .githooks   # una vez por clon: activa el hook de git
 ```
 
 ## Antes de empezar (obligatorio)

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Activar una vez por clon: git config core.hooksPath .githooks
+exec node "$(git rev-parse --show-toplevel)/scripts/guards/check-generated.mjs"

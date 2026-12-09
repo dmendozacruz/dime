@@ -19,6 +19,7 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Añadido
 
+- **Hooks:** un hook de git rechaza el commit si los tokens generados no salen de `figma.json`, y Claude Code deniega editarlos y pide confirmación en las órdenes de git delicadas (D-030) (09-12-2026).
 - **Tipografía fluida:** token `--fluid-progress` (0 hasta 768 px, 1 desde 1280 px) para que un título crezca entre su tamaño mobile y su tamaño desktop, sin saltos y escalando con el texto ampliado del navegador (D-029). Sección nueva en Tipografía; los tamaños siguen siendo los de Figma (07-12-2026).
 - **Iconos `chevron left` y `chevron right`** en el set `Icons` de Figma (3 tamaños) y en `public/icons` (06-12-2026). Ya son 24 tipos. La web los recibe al subir la versión de DIME que fija.
 
