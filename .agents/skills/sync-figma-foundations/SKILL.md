@@ -5,6 +5,23 @@ description: Lee las variables, estilos de texto y sombras de la librería DIME 
 
 # Sincronizar la foundation de DIME con Figma
 
+## Qué se le entrega a Diana (siempre, sin que lo pida)
+
+Al terminar una sincronización, Diana recibe **abiertos y listos**, sin tener que
+pedírtelo:
+
+1. **Storybook con su interfaz completa y el menú lateral** (nunca una dirección
+   `iframe.html`), situado en la story de un **componente que use el token que
+   cambió** (por ejemplo Button), no solo en la página de la foundation.
+2. **La web en local con el cambio aplicado** (ver «Ver el cambio en la web en
+   local»), abierta en una página que lo muestre.
+3. Un resumen de qué cambió en Figma, qué archivos se tocaron y que **no hay
+   commit**.
+
+Si Diana dice «sincroniza», «enséñame Storybook» o «la web en local», esto es lo que
+espera. Si algo no se puede entregar (puerto ocupado, Figma sin acceso), se dice qué
+falta; no se entrega a medias en silencio.
+
 ## Entrada
 
 La librería DIME (`HUTWjaHvtErDoUZoUnDTLd`). Si el MCP oficial de Figma no puede
@@ -97,7 +114,15 @@ Tras la aprobación:
 4. revisar el diff de `tokens/` y abrir Storybook (Foundations › Color, Tipografía,
    Espacio y layout, Primitivos) para comprobar que se ve bien, sin errores en
    consola y cumpliendo *Aspecto visual* de `docs/storybook-guidelines.md`
-   (reiniciar Storybook si se han movido o renombrado archivos);
+   (reiniciar Storybook si se han movido o renombrado archivos). **Enseñar también
+   el efecto en un componente real:** buscar con `grep -rl "<nombre-del-token>"
+   components/` qué componentes usan el token que ha cambiado y abrir en Storybook
+   la story de uno o dos (por ejemplo Button o Nav Footer). La página de Color solo
+   muestra la muestra del color, no cómo queda en uso. **Dejar abierta la interfaz
+   completa de Storybook** (`http://localhost:6006/?path=/docs/foundations-color--docs`),
+   con su menú lateral, para que Diana pueda navegar. Nunca dejar abierta una
+   dirección `iframe.html?id=…`: sirve para medir valores con JavaScript, pero
+   enseña la página sin menú;
 5. actualizar `docs/figma-evidence.md`, `docs/design-system-map.md`,
    `docs/work/foundation-sync.md` y `CHANGELOG.md`.
 

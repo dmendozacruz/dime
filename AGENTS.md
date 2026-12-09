@@ -127,7 +127,7 @@ apunta ahí). Adaptadas del curso WeAAAre «Sistemas de diseño con IA».
 | Situación | Skill |
 | --- | --- |
 | Algo nuevo o con decisiones abiertas (al menos dos ambigüedades reales) | `grill-design-system` |
-| Diana ha cambiado variables en Figma o hay que revisar la foundation | `sync-figma-foundations` |
+| Diana ha cambiado variables en Figma, dice «sincroniza» o hay que revisar la foundation | `sync-figma-foundations` (termina con Storybook completo en un componente y la web en local, sin que lo pida) |
 | Documentar un componente (Figma, Storybook) o construirlo en la web, o revisar su documentación | `accessible-component-doc` *(en prueba)*; se puede pedir una sola fase |
 | Un componente con decisiones de diseño abiertas | Primero `grill-design-system`; con las decisiones cerradas, `accessible-component-doc` |
 | Algo trivial o de un solo paso | Ninguna: se hace directamente |
