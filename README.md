@@ -2,7 +2,7 @@
 
 [![Gate](https://github.com/dmendozacruz/dime/actions/workflows/gate.yml/badge.svg)](https://github.com/dmendozacruz/dime/actions/workflows/gate.yml)
 
-**[Storybook](https://dmendozacruz.github.io/dime/)** · **[dianamendozacruz.com](https://dianamendozacruz.com)**
+**[Storybook](https://dmendozacruz.github.io/dime/)** · **[dianamendozacruz.com](https://dianamendozacruz.com)** · **[Case study](https://www.dianamendozacruz.com/projects/dime.html)**
 
 [![The DIME Storybook: introduction page, with the version, the governance section, the foundations and the 16 components in the sidebar](./docs/assets/storybook-intro.png)](https://dmendozacruz.github.io/dime/)
 
