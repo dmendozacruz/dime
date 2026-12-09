@@ -22,5 +22,5 @@ export function isGenerated(filePath) {
   if (!filePath) return false;
   const abs = resolve(ROOT, filePath);
   return GENERATED.some((g) => abs === resolve(ROOT, g)) ||
-    (abs.startsWith(resolve(ROOT, "tokens") + sep) && GENERATED.map(basename).includes(basename(abs)));
+    (abs.startsWith(resolve(ROOT, "tokens") + sep) && GENERATED.map((g) => basename(g)).includes(basename(abs)));
 }

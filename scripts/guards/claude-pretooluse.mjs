@@ -19,8 +19,18 @@ const decide = (permissionDecision, permissionDecisionReason) => {
 
 if (event.tool_name === "Bash") {
   const cmd = String(input.command ?? "");
-  const risky = /\bgit\s+(?:-\S+\s+)*(commit|push|merge|rebase|reset\s+--hard|branch\s+-D|worktree\s+remove|clean\s+-\S*f)\b/;
-  if (risky.test(cmd)) {
+  // Entre `git` y la orden puede haber opciones globales (`-C ruta`, `-c clave=valor`, `--no-pager`).
+  const git = String.raw`\bgit(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+)|\s+-\S+)*\s+`;
+  const rest = String.raw`(?=[^;&|\n]*`; // lo que se busque, dentro de la misma orden
+  const risky = [
+    String.raw`(?:commit|push|merge|rebase)(?![\w-])`,
+    String.raw`reset(?![\w-])${rest}\s--hard\b)`,
+    String.raw`branch(?![\w-])${rest}\s(?:-D\b|-df\b|-fd\b))`,
+    String.raw`branch(?![\w-])${rest}\s(?:-d|--delete)\b)${rest}\s(?:-f|--force)\b)`,
+    String.raw`worktree\s+remove(?![\w-])`,
+    String.raw`clean(?![\w-])${rest}\s(?:-[a-zA-Z]*f|--force\b))`,
+  ];
+  if (risky.some((r) => new RegExp(git + r).test(cmd))) {
     decide("ask", "AGENTS.md: no se hace commit, push, merge ni se borran ramas o worktrees sin que Diana lo pida.");
   }
 } else if (isGenerated(input.file_path)) {
