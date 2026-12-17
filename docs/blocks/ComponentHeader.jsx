@@ -7,7 +7,7 @@ const FIGMA_FILE = "https://www.figma.com/design/HUTWjaHvtErDoUZoUnDTLd";
  *  de accesibilidad (WCAG 2.2 AA), el enlace a Figma y la fecha de la última
  *  actualización. El enlace es el propio Link de DIME. */
 export function ComponentHeader({ description, figmaNode, updated, wcag = "AA" }) {
-  const figma = linkHTML({
+  const figma = figmaNode && linkHTML({
     text: "Ver en Figma",
     href: `${FIGMA_FILE}?node-id=${figmaNode.replace(":", "-")}`,
     size: "small",
@@ -24,7 +24,7 @@ export function ComponentHeader({ description, figmaNode, updated, wcag = "AA" }
           <span className="dime-wcag__icon" aria-hidden="true" />
           WCAG 2.2 <strong>{wcag}</strong>
         </span>
-        <span dangerouslySetInnerHTML={{ __html: figma }} />
+        {figma && <span dangerouslySetInnerHTML={{ __html: figma }} />}
         <span className="dime-comp-header__date">
           Última actualización: <time dateTime={updated.split("-").reverse().join("-")}>{updated}</time>
         </span>

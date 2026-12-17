@@ -1,0 +1,137 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { ComponentTabs } from "../../docs/blocks/ComponentTabs.jsx";
+import { ComponentHeader } from "../../docs/blocks/ComponentHeader.jsx";
+import * as Stories from "./chat.stories.js";
+import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
+
+<Meta title="Componentes/Chat/Código" />
+
+# Chat
+
+<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." updated="17-12-2026" />
+
+<ComponentTabs component="chat" current="codigo" />
+
+HTML, CSS y el web component `<dime-chat>`. El CSS está en `components/chat/chat.css` y el HTML completo en `components/chat/chat.html.js`.
+
+## Componente en vivo
+
+<Canvas of={Stories.Default} sourceState="shown" />
+
+## Estados
+
+### Cerrado, con saludo
+
+<Canvas of={Stories.Closed} />
+
+### Con conversación
+
+<Canvas of={Stories.Conversation} />
+
+### Pensando
+
+<Canvas of={Stories.Thinking} />
+
+### Dictando
+
+El micrófono lleva `aria-pressed="true"` y el texto de ayuda cambia a «Te escucho…».
+
+<Canvas of={Stories.Listening} />
+
+### Error: sin texto
+
+<Canvas of={Stories.EmptyError} />
+
+### Error: micrófono
+
+<Canvas of={Stories.MicError} />
+
+## Responsive
+
+Con `.dime-chat--floating` el chat va fijo abajo a la derecha. Hasta 768 px (`48rem`) el panel abierto ocupa toda la pantalla y se oculta el botón de ampliar.
+
+<Canvas of={Stories.Mobile} />
+
+## Estructura
+
+```html
+<dime-chat modal>
+  <div class="dime-chat dime-chat--floating">
+    <p class="dime-chat__greeting" hidden>…</p>
+    <div class="dime-chat__panel" role="dialog" aria-labelledby="chat-title" hidden>
+      <div class="dime-chat__header">…</div>
+      <div class="dime-chat__body" role="region" tabindex="0" aria-label="Conversación">
+        <div class="dime-chat__messages">…</div>
+        <ul class="dime-chat__suggestions" role="list">…</ul>
+      </div>
+      <form class="dime-chat__form" novalidate>…</form>
+      <p class="dime-chat__error" role="status"></p>
+      <p class="dime-chat__notice">…</p>
+    </div>
+    <button class="dime-chat__launcher" aria-expanded="false">…</button>
+  </div>
+</dime-chat>
+```
+
+## Clases
+
+<ScrollTable>
+  <thead><tr><th>Clase</th><th>Uso</th></tr></thead>
+  <tbody>
+    <tr><td><code>.dime-chat</code></td><td>Contenedor del botón, el saludo y el panel.</td></tr>
+    <tr><td><code>.dime-chat--floating</code></td><td>Fijo abajo a la derecha, por debajo del header y del menú.</td></tr>
+    <tr><td><code>.dime-chat__panel--expanded</code></td><td>Panel ampliado a 720 px. Lo pone y lo quita <code>&lt;dime-chat&gt;</code>.</td></tr>
+    <tr><td><code>.dime-chat__message--bot</code> · <code>--user</code></td><td>Mensaje del asistente o de la persona.</td></tr>
+  </tbody>
+</ScrollTable>
+
+## Tokens
+
+<ScrollTable>
+  <thead><tr><th>Variable CSS</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td><code>--color-background-default</code> · <code>--elevation-m</code></td><td>Panel, saludo y botón.</td></tr>
+    <tr><td><code>--color-background-subtle</code> · <code>--color-yellow-50</code></td><td>Mensajes del asistente y de la persona.</td></tr>
+    <tr><td><code>--color-border-medium</code> · <code>--color-border-default</code></td><td>Borde del campo, en reposo y con texto o foco.</td></tr>
+    <tr><td><code>--color-background-brand</code> · <code>--color-content-inverse</code></td><td>Botón de enviar y micrófono activo.</td></tr>
+    <tr><td><code>--color-feedback-error-content</code></td><td>Mensaje de error.</td></tr>
+    <tr><td><code>--color-focus-ring-inner</code> · <code>--color-focus-ring</code></td><td>Doble anillo de foco.</td></tr>
+  </tbody>
+</ScrollTable>
+
+## JavaScript
+
+Es un **web component en light DOM** (D-017). Se ocupa de abrir y cerrar, del foco, de Escape, de ampliar y del error al enviar sin texto. **No sabe de dónde salen las respuestas ni cómo se dicta**: avisa con un evento y quien lo usa lo conecta a su servicio.
+
+```js
+import "./chat.js"; // registra <dime-chat>
+
+const chat = document.querySelector("dime-chat");
+
+chat.addEventListener("dime-chat-send", async (e) => {
+  const answer = await preguntar(e.detail.text); // tu servicio
+  chat.addMessage({ from: "bot", text: answer });
+});
+
+chat.addEventListener("dime-chat-mic", () => {
+  // tu reconocimiento de voz; refleja el estado con chat.setListening(true)
+});
+```
+
+<ScrollTable>
+  <thead><tr><th>API</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><code>modal</code></td><td>Atributo. Con el panel abierto, deja inerte el resto de la página y atrapa el foco dentro.</td></tr>
+    <tr><td><code>empty-message</code></td><td>Atributo. Texto del error al enviar sin texto.</td></tr>
+    <tr><td><code>open()</code> · <code>close()</code></td><td>Abren y cierran el panel, con su manejo del foco.</td></tr>
+    <tr><td><code>addMessage(&#123; from, text, thinking &#125;)</code></td><td>Añade un mensaje y devuelve el elemento. El texto se escapa.</td></tr>
+    <tr><td><code>showError(texto)</code></td><td>Muestra y anuncia un error bajo el campo. Con <code>""</code> lo quita.</td></tr>
+    <tr><td><code>setListening(boolean)</code></td><td>Pone o quita el estado Dictando.</td></tr>
+    <tr><td><code>dime-chat-send</code></td><td>Evento. La persona ha enviado una pregunta, en <code>detail.text</code>.</td></tr>
+    <tr><td><code>dime-chat-mic</code></td><td>Evento. La persona ha pulsado el micrófono.</td></tr>
+  </tbody>
+</ScrollTable>
+
+## Historial
+
+- 17-12-2026: primera versión en Storybook.

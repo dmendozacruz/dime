@@ -84,6 +84,7 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ pendiente · — no aplica.
 | Button | ✅ | ✅ 19-11-2026 | ✅ 26-11-2026 |
 | Icon button | ✅ | ✅ 19-11-2026 | ✅ 26-11-2026 (en la página del Button) |
 | Button back | ✅ | ✅ 19-11-2026 | ✅ 26-11-2026 |
+| Chat | ⏳ | ⏳ | ✅ 17-12-2026 |
 | Card | ✅ | ✅ 26-11-2026 | ✅ 26-11-2026 |
 | Divider | ✅ | ✅ 23-11-2026 | ✅ 26-11-2026 |
 | Nav Footer | ✅ | ✅ 26-11-2026 | ✅ 26-11-2026 |

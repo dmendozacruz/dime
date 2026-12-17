@@ -1,0 +1,429 @@
+/* Chat · DIME
+   Botón flotante que abre un panel de conversación con un asistente. */
+
+.dime-chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  font-family: var(--font-family-base);
+  color: var(--color-content-default);
+}
+
+/* Flotante: fijo abajo a la derecha, por debajo del header y del menú. */
+.dime-chat--floating {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 90;
+}
+
+.dime-chat :where(button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dime-chat [hidden] {
+  display: none !important;
+}
+
+.dime-chat :is(button, a, .dime-chat__body):focus-visible {
+  outline: 2px solid transparent; /* alto contraste: el navegador dibuja su propio contorno */
+  box-shadow: 0 0 0 2px var(--dime-focus-gap, var(--color-background-default)), 0 0 0 4px var(--color-focus-ring-inner), 0 0 0 6px var(--color-focus-ring);
+}
+
+.dime-chat__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Botón que abre el chat */
+.dime-chat__launcher {
+  display: grid;
+  place-items: center;
+  width: var(--size-64);
+  height: var(--size-64);
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  background: var(--color-background-default);
+  box-shadow: var(--elevation-m);
+}
+
+.dime-chat__launcher:hover {
+  background: var(--color-background-hover);
+}
+
+.dime-chat__launcher svg {
+  width: var(--size-32);
+  height: var(--size-32);
+}
+
+/* ---------- Globo de saludo */
+.dime-chat__greeting {
+  position: relative;
+  max-width: 16.25rem; /* 260px */
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  border-radius: 20px;
+  background: var(--color-background-default);
+  box-shadow: var(--elevation-m);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+}
+
+/* Pico hacia el botón. */
+.dime-chat__greeting::after {
+  content: "";
+  position: absolute;
+  bottom: calc(-1 * var(--space-2));
+  right: var(--space-6);
+  width: var(--space-4);
+  height: var(--space-2);
+  background: var(--color-background-default);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* ---------- Panel */
+.dime-chat__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(23.75rem, 100%); /* 380px */
+  height: min(36rem, calc(100dvh - var(--space-12)));
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--color-background-default);
+  box-shadow: var(--elevation-m);
+}
+
+.dime-chat--floating .dime-chat__panel {
+  width: min(23.75rem, calc(100vw - 2 * var(--space-6)));
+}
+
+.dime-chat__panel--expanded {
+  width: min(45rem, 100%); /* 720px */
+}
+
+.dime-chat--floating .dime-chat__panel--expanded {
+  width: min(45rem, calc(100vw - 2 * var(--space-6)));
+  height: calc(100dvh - 2 * var(--space-6));
+}
+
+/* ---------- Cabecera */
+.dime-chat__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.dime-chat__avatar {
+  flex: none;
+  width: var(--size-32);
+  height: var(--size-32);
+}
+
+.dime-chat__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.dime-chat__name {
+  margin: 0;
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  font-weight: var(--font-weight-medium);
+}
+
+.dime-chat__role {
+  margin: 0;
+  font-size: var(--font-size-label-m);
+  line-height: var(--line-height-label-m);
+  color: var(--color-content-subtle);
+}
+
+/* Botones de icono (ampliar, cerrar, micrófono): 44 px. */
+.dime-chat__icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem; /* 44px: área táctil */
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.dime-chat__icon-button:hover {
+  background: var(--color-background-hover);
+}
+
+.dime-chat__icon-button svg,
+.dime-chat__send svg {
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+.dime-chat__icon-button[aria-pressed="true"] {
+  background: var(--color-background-brand);
+  color: var(--color-content-inverse);
+}
+
+/* ---------- Conversación */
+.dime-chat__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  border-radius: var(--space-2);
+}
+
+.dime-chat__body:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-focus-ring-inner), inset 0 0 0 4px var(--color-focus-ring) !important;
+}
+
+.dime-chat__messages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.dime-chat__message {
+  max-width: 88%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  box-sizing: border-box;
+  border-radius: 4px 20px 20px 20px;
+  background: var(--color-background-subtle);
+  font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dime-chat__message--user {
+  align-self: flex-end;
+  border-radius: 20px 20px 4px 20px;
+  background: var(--color-yellow-50);
+}
+
+/* Puntitos mientras llega la respuesta. */
+.dime-chat__dots {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  vertical-align: top;
+}
+
+.dime-chat__dots i {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-content-default);
+  animation: dime-chat-dot 1.2s ease-in-out infinite;
+}
+
+.dime-chat__dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dime-chat__dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dime-chat-dot {
+  0%, 60%, 100% { opacity: 0.35; }
+  30% { opacity: 1; }
+}
+
+/* ---------- Preguntas sugeridas */
+.dime-chat__suggestions {
+  margin: auto 0 0;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+}
+
+.dime-chat__suggestions li + li {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.dime-chat__suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: var(--size-48);
+  padding: var(--space-3) var(--space-1);
+  border: 0;
+  border-radius: var(--space-2);
+  background: transparent;
+  font-size: var(--font-size-body-m) !important;
+  line-height: var(--line-height-body-m) !important;
+  text-align: left;
+}
+
+.dime-chat__suggestion-label {
+  text-underline-offset: 0.25em;
+}
+
+.dime-chat__suggestion:hover .dime-chat__suggestion-label {
+  text-decoration: underline;
+}
+
+.dime-chat__suggestion svg {
+  flex: none;
+  width: var(--size-20);
+  height: var(--size-20);
+}
+
+/* ---------- Campo: píldora con el micrófono y el botón de enviar */
+.dime-chat__form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 3.25rem; /* 52px */
+  margin: var(--space-2) var(--space-4);
+  padding: 0 var(--space-1) 0 var(--space-5);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 100px;
+  background: var(--color-background-default);
+}
+
+.dime-chat__form:hover,
+.dime-chat__form:has(input:not(:placeholder-shown)) {
+  border-color: var(--color-border-default);
+}
+
+.dime-chat__form:has(input:focus-visible) {
+  border-color: var(--color-border-default);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--dime-focus-gap, var(--color-background-default)), 0 0 0 4px var(--color-focus-ring-inner), 0 0 0 6px var(--color-focus-ring);
+}
+
+.dime-chat__field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.dime-chat__field input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-content-default);
+  font-family: inherit;
+  font-size: var(--font-size-body-m);
+}
+
+/* El texto de ayuda va aparte, oculto al lector: así no se lee dos veces. */
+.dime-chat__hint {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--color-content-subtle);
+  font-size: var(--font-size-body-m);
+  pointer-events: none;
+}
+
+.dime-chat__field input:placeholder-shown + .dime-chat__hint {
+  display: block;
+}
+
+.dime-chat__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem; /* 44px */
+  height: 2.75rem;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--color-border-default);
+  border-radius: 50%;
+  background: var(--color-background-brand);
+}
+
+.dime-chat .dime-chat__send {
+  color: var(--color-content-inverse);
+}
+
+.dime-chat .dime-chat__send:hover {
+  background: var(--color-background-default);
+  color: var(--color-content-default);
+}
+
+/* El nodo del error existe siempre (vacío) para que se anuncie al rellenarlo. */
+.dime-chat__error {
+  margin: 0;
+  padding: 0 var(--space-6);
+  color: var(--color-feedback-error-content);
+  font-size: var(--font-size-label-m);
+  line-height: var(--line-height-label-m);
+}
+
+.dime-chat__error:not(:empty) {
+  padding-bottom: var(--space-2);
+}
+
+.dime-chat__notice {
+  margin: 0 var(--space-4) var(--space-3);
+  color: var(--color-content-subtle);
+  font-size: var(--font-size-label-m);
+  line-height: var(--line-height-label-m);
+}
+
+.dime-chat__notice a {
+  color: inherit;
+}
+
+/* ---------- Móvil: el panel abierto ocupa toda la pantalla. */
+@media (max-width: 48rem) {
+  .dime-chat--floating {
+    right: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  }
+
+  .dime-chat--floating .dime-chat__panel {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .dime-chat--floating .dime-chat__expand {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dime-chat__dots i {
+    animation: none;
+  }
+}
+
+/* <dime-chat>: web component en light DOM (D-017). */
+dime-chat {
+  display: contents;
+}

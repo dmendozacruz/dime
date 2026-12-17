@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentTabs } from "../../docs/blocks/ComponentTabs.jsx";
+import { ComponentHeader } from "../../docs/blocks/ComponentHeader.jsx";
+import { Overview, States } from "../shared/Demo.jsx";
+import { chatHTML, messageHTML } from "./chat.html.js";
+import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
+
+export const panel = () => chatHTML({ id: "chat-uso", open: true });
+export const closed = (id) => chatHTML({ id, greeting: true });
+export const msg = (m) => '<div class="dime-chat"><div class="dime-chat__messages">' + messageHTML(m) + "</div></div>";
+
+<Meta title="Componentes/Chat/Uso" />
+
+# Chat
+
+<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." updated="17-12-2026" />
+
+<ComponentTabs component="chat" current="uso" />
+
+## Overview
+
+<Overview light={[panel(), closed("chat-uso-cerrado")]} />
+
+## Anatomía
+
+<ScrollTable>
+  <thead><tr><th>Nº</th><th>Parte</th><th>Qué es</th><th>Estilo y token</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>Botón</strong></td><td>Abre el chat. Círculo de 64 px con el símbolo del asistente.</td><td><code>background/default</code> · <code>border/default</code> · <code>elevation/m</code></td></tr>
+    <tr><td>2</td><td><strong>Saludo</strong></td><td>Globo corto que invita a preguntar. Sale con el cursor o con el teclado.</td><td><code>background/default</code> · <code>elevation/m</code> · <code>body/m</code></td></tr>
+    <tr><td>3</td><td><strong>Cabecera</strong></td><td>Nombre del asistente, aviso de que es una IA, ampliar y cerrar.</td><td><code>border/subtle</code> · <code>content/subtle</code> · icons expand y close</td></tr>
+    <tr><td>4</td><td><strong>Mensaje del asistente</strong></td><td>A la izquierda, con la esquina superior izquierda recta.</td><td><code>background/subtle</code> · <code>body/m</code></td></tr>
+    <tr><td>5</td><td><strong>Mensaje de la persona</strong></td><td>A la derecha, con la esquina inferior derecha recta.</td><td><code>yellow/50</code> · <code>body/m</code></td></tr>
+    <tr><td>6</td><td><strong>Preguntas sugeridas</strong></td><td>Atajos para empezar. Desaparecen al enviar la primera pregunta.</td><td><code>border/subtle</code> · <code>body/m</code> · icon link right</td></tr>
+    <tr><td>7</td><td><strong>Campo</strong></td><td>Píldora con el texto, el micrófono y el botón de enviar.</td><td><code>border/medium</code> · <code>border/default</code> con texto o foco</td></tr>
+    <tr><td>8</td><td><strong>Error</strong></td><td>Mensaje de una línea debajo del campo.</td><td><code>feedback/error/content</code> · <code>label/m</code></td></tr>
+    <tr><td>9</td><td><strong>Aviso</strong></td><td>Recuerda que la IA puede equivocarse y enlaza a privacidad.</td><td><code>content/subtle</code> · <code>label/m</code></td></tr>
+  </tbody>
+</ScrollTable>
+
+## Estados
+
+Mensajes del asistente, de la persona y la espera mientras llega la respuesta.
+
+<States plain items={[
+  { label: "Asistente", html: msg({ from: "bot", text: "Hola, soy Stella." }), demo: "none" },
+  { label: "Persona", html: msg({ from: "user", text: "¿Qué proyectos has hecho?" }), demo: "none" },
+  { label: "Pensando", html: msg({ from: "bot", thinking: true }), demo: "none" },
+]} />
+
+## Recomendaciones de uso
+
+- Deja claro desde la cabecera que responde una IA.
+- Ofrece tres o cuatro preguntas sugeridas, cortas y distintas entre sí.
+- Escribe los mensajes en frases cortas y sin jerga.
+- Cerrar el chat no borra la conversación. Al volver a abrirlo sigue donde estaba.
+- Los errores dicen qué hacer y caben en una línea, como «Activa el micrófono en tu navegador».
+- En mobile (hasta 768 px) el panel ocupa toda la pantalla y no hay botón de ampliar.

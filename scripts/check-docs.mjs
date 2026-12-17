@@ -6,6 +6,9 @@ import { join } from "node:path";
 
 const root = new URL("../components/", import.meta.url).pathname;
 const problems = [];
+// Componentes publicados antes de diseñarse en Figma. Excepción temporal aprobada
+// por Diana (17-12-2026): quitar cada uno de aquí al añadir su figmaNode.
+const withoutFigma = new Set(["chat"]);
 const folders = readdirSync(root).filter((d) => d !== "shared" && statSync(join(root, d)).isDirectory());
 
 for (const dir of folders) {
@@ -15,7 +18,7 @@ for (const dir of folders) {
     if (!find(suffix)) problems.push(`${dir}: falta la página *${suffix}`);
   }
   const uso = find("Uso.mdx");
-  if (uso && !/figmaNode="\d+:\d+"/.test(readFileSync(join(root, dir, uso), "utf8"))) {
+  if (uso && !withoutFigma.has(dir) && !/figmaNode="\d+:\d+"/.test(readFileSync(join(root, dir, uso), "utf8"))) {
     problems.push(`${dir}: la página de Uso no lleva figmaNode`);
   }
   const stories = find(".stories.js");

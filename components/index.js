@@ -9,3 +9,4 @@ import "./alert/alert.js";
 import "./back-to-top/back-to-top.js";
 import "./process-list/process-list.js";
 import "./nav-header/nav-header.js";
+import "./chat/chat.js";
