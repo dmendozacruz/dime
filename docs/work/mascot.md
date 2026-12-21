@@ -20,4 +20,5 @@ así que no se puede comprimir con pérdida).
   mascota dibuja su estado en el compartido y lo copia a su canvas 2D. Diferencia con la web: allí las tres
   mascotas son copias de un único estado; aquí cada una pestañea y mira por su cuenta.
 - **Tamaño con `--dime-mascot-size`** (40, 72 u 88 px en el Chat). No hay tokens de 72 ni de 88.
+- **Sin variante plana** (Diana, 21-12-2026): el asterisco plano es el logo, no la mascota, así que no se documenta ni se ofrece como opción. Solo queda en el código como red de seguridad si el navegador no puede dibujarla, para que el botón del chat no se quede vacío.
 - **La pausa no va dentro.** La mascota expone `paused`; quien la usa pone el botón (WCAG 2.2.2, D-020).

@@ -19,8 +19,9 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Añadido
 
+- **Iconos `prohibited` y `question`** en el set `Icons` de Figma (3 tamaños) y en `public/icons`, para las etiquetas «fuera de tema» y «no lo sabe» del chat. Ya son 30 tipos (21-12-2026).
 - **Escala de radios** en Figma (`radius/xs` 4, `m` 16, `l` 20, `xl` 24, `pill` 100) y tokens `--radius-*`. Sustituye al radio único sin token (D-031, antes D-013) (21-12-2026).
-- **Componente Mascot** (`<dime-mascot>`): la mascota de Stella en 3D con WebGL, con pausa, «reducir movimiento» y asterisco plano sin WebGL. Documentado en Uso, Código y Accesibilidad (21-12-2026).
+- **Componente Mascot** (`<dime-mascot>`): la mascota de Stella en 3D con WebGL, con pausa y «reducir movimiento». Documentado en Uso, Código y Accesibilidad (21-12-2026).
 - **Foundations:** página nueva de Accesibilidad con las reglas comunes, y Elevación y desenfoque en su propia página. Espacio y layout pasa a llamarse Espacio y radio (21-12-2026).
 - **Chat en Figma:** component set con 9 estados, subcomponentes de mensaje y pregunta sugerida, y su documentación. Enlazado desde Storybook (17-12-2026).
 - **Componente Chat** (`<dime-chat>`): botón flotante y panel para conversar con un asistente, con preguntas sugeridas, dictado y errores bajo el campo. Documentado en Uso, Código y Accesibilidad (17-12-2026).

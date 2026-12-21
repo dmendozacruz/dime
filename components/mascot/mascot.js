@@ -4,8 +4,9 @@
 // no se puede comprimir con pérdida ni convertir).
 //
 // Todas las mascotas de la página comparten un solo contexto WebGL: cada una dibuja su
-// estado en él y lo copia a su propio canvas 2D. Sin WebGL, o con el atributo `flat`,
-// se ve el asterisco plano de la marca.
+// estado en él y lo copia a su propio canvas 2D. Si el navegador no puede dibujarla
+// (sin WebGL o sin la silueta), queda el asterisco de la marca para que el botón que la
+// contiene no se quede vacío. No es una variante de la mascota.
 //
 // Movimiento: flota, pestañea, mira a los lados y salta con cheer(). Se para con el
 // atributo `paused` y con «reducir movimiento» del sistema, que se escucha en directo.
@@ -192,7 +193,6 @@ export class DimeMascot extends HTMLElement {
       this._art.className = "dime-mascot__art";
       this.append(this._art);
     }
-    if (this.hasAttribute("flat")) return this._flat();
     renderer(this.getAttribute("src") || SILHOUETTE).then((r) => (r ? this._start(r) : this._flat()));
   }
 

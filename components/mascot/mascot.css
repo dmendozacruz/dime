@@ -24,7 +24,7 @@ dime-mascot,
   pointer-events: none;
 }
 
-/* Sin WebGL: el asterisco plano de la marca. */
+/* Solo si el navegador no puede dibujarla: el asterisco de la marca. */
 .dime-mascot__flat {
   color: var(--color-base-accent);
 }

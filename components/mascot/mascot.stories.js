@@ -10,14 +10,13 @@ export default {
   title: "Componentes/Mascot/Ejemplos",
   excludeStories: ["mascotHTML"],
   render: (args) => `<div style="padding: 16px 16px 24px;">${mascotHTML(args)}</div>`,
-  args: { size: 88, float: true, shadow: true, onDark: false, paused: false, flat: false },
+  args: { size: 88, float: true, shadow: true, onDark: false, paused: false },
   argTypes: {
     size: { name: "Size", control: { type: "select" }, options: [40, 72, 88], description: "Tamaño en px: 40 en una cabecera, 72 en una bienvenida, 88 en un botón." },
     float: { name: "Float", control: "boolean", description: "Flota arriba y abajo mientras el movimiento esté activo." },
     shadow: { name: "Shadow", control: "boolean", description: "Sombra en el suelo, que acompaña al flotar." },
     onDark: { name: "On dark", control: "boolean", description: "Sombra clara para fondos oscuros." },
     paused: { name: "Paused", control: "boolean", description: "Detiene el movimiento (flotar, pestañear, mirar, saltar)." },
-    flat: { name: "Flat", control: "boolean", description: "Asterisco plano, el mismo que se ve sin WebGL." },
   },
   parameters: { a11y: { test: "error" } },
 };
@@ -49,12 +48,4 @@ export const OnDark = {
   args: { onDark: true },
   parameters: { backgrounds: { value: "dark" } },
   render: (args) => `<div style="padding: 16px 16px 24px; background: var(--color-background-brand);">${mascotHTML(args)}</div>`,
-};
-
-export const Flat = {
-  name: "Sin WebGL",
-  args: { flat: true, float: false },
-  play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector(".dime-mascot__flat")).not.toBeNull();
-  },
 };

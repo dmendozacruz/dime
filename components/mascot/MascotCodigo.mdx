@@ -12,7 +12,7 @@ import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
 
 <ComponentTabs component="mascot" current="codigo" />
 
-El web component `<dime-mascot>` dibuja la mascota con WebGL, sin librerías. El CSS está en `components/mascot/mascot.css` y el script en `components/mascot/mascot.js`.
+El web component `<dime-mascot>` dibuja la mascota en 3D con WebGL (la tecnología del navegador para dibujar gráficos con la tarjeta gráfica), sin librerías. El CSS está en `components/mascot/mascot.css` y el script en `components/mascot/mascot.js`.
 
 ## Componente en vivo
 
@@ -30,10 +30,6 @@ El web component `<dime-mascot>` dibuja la mascota con WebGL, sin librerías. El
 
 <Canvas of={Stories.OnDark} sourceState="shown" />
 
-### Sin WebGL
-
-<Canvas of={Stories.Flat} sourceState="shown" />
-
 ## API
 
 <ScrollTable>
@@ -44,7 +40,6 @@ El web component `<dime-mascot>` dibuja la mascota con WebGL, sin librerías. El
     <tr><td><code>.dime-mascot--shadow</code></td><td>Clase</td><td>Sombra en el suelo.</td></tr>
     <tr><td><code>.dime-mascot--on-dark</code></td><td>Clase</td><td>Sombra clara para fondos oscuros.</td></tr>
     <tr><td><code>paused</code></td><td>Atributo y propiedad</td><td>Detiene el movimiento.</td></tr>
-    <tr><td><code>flat</code></td><td>Atributo</td><td>Muestra el asterisco plano.</td></tr>
     <tr><td><code>src</code></td><td>Atributo</td><td>Otra ruta para la silueta, si se sirve desde otro sitio.</td></tr>
     <tr><td><code>cheer()</code></td><td>Método</td><td>Salto de alegría con los ojos contentos, por ejemplo al abrir el Chat.</td></tr>
     <tr><td><code>motionOff</code></td><td>Propiedad (lectura)</td><td><code>true</code> si está en pausa o el sistema pide reducir movimiento.</td></tr>
@@ -55,7 +50,6 @@ El web component `<dime-mascot>` dibuja la mascota con WebGL, sin librerías. El
 
 - **Una silueta.** `stella-silueta.png` guarda la distancia a los bordes del asterisco en dos canales de color. No se puede comprimir con pérdida ni convertir a otro formato.
 - **Un solo contexto WebGL.** Todas las mascotas de la página lo comparten: cada una dibuja su estado en él y lo copia a su propio canvas.
-- **Sin WebGL**, o si la silueta no carga, se ve el asterisco plano del set de iconos.
 - **Solo dibuja cuando cambia algo** (mirar, pestañear, saltar). Flotar es una animación CSS.
 
 ## En tablet y mobile
