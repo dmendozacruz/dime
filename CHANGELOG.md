@@ -19,6 +19,10 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Añadido
 
+- **Escala de radios** en Figma (`radius/xs` 4, `m` 16, `l` 20, `xl` 24, `pill` 100) y tokens `--radius-*`. Sustituye al radio único sin token (D-031, antes D-013) (21-12-2026).
+- **Componente Mascot** (`<dime-mascot>`): la mascota de Stella en 3D con WebGL, con pausa, «reducir movimiento» y asterisco plano sin WebGL. Documentado en Uso, Código y Accesibilidad (21-12-2026).
+- **Foundations:** página nueva de Accesibilidad con las reglas comunes, y Elevación y desenfoque en su propia página. Espacio y layout pasa a llamarse Espacio y radio (21-12-2026).
+- **Chat en Figma:** component set con 9 estados, subcomponentes de mensaje y pregunta sugerida, y su documentación. Enlazado desde Storybook (17-12-2026).
 - **Componente Chat** (`<dime-chat>`): botón flotante y panel para conversar con un asistente, con preguntas sugeridas, dictado y errores bajo el campo. Documentado en Uso, Código y Accesibilidad (17-12-2026).
 - **Iconos `expand`, `microphone`, `pause` y `play`** en el set `Icons` de Figma (3 tamaños) y en `public/icons`, para el chat de la web. `pause` y `play` van rellenos. Ya son 28 tipos (16-12-2026).
 - **Hooks:** un hook de git rechaza el commit si los tokens generados no salen de `figma.json`, y Claude Code deniega editarlos y pide confirmación en las órdenes de git delicadas (D-030) (09-12-2026).
@@ -27,6 +31,8 @@ nueva y sube `version` en `package.json`: la cabecera de Storybook la muestra.
 
 ### Cambiado
 
+- **Chat:** la mascota en el botón (88 px), la cabecera (40 px) y una bienvenida nueva (aviso de sistema y mascota de 72 px). Botón de pausa del movimiento, campo de varias líneas (Enter envía, Mayús+Enter baja de línea), barras al dictar, error con el icono danger, panel de 640 px, textos nuevos y radios de la escala (21-12-2026).
+- **Píldora:** botones, etiquetas, pestañas, campos, Skip nav y Back to top usan `--radius-pill` en lugar de `100px`; se ven igual (21-12-2026).
 - **Publicación:** Storybook solo se publica si pasa el gate (D-024); si falla, sigue la versión anterior (09-12-2026).
 - **Nav Header · logo en tablet y mobile:** el enlace del logo mide 44 px de alto (antes 38) para cumplir el área táctil; el dibujo no cambia (06-12-2026).
 

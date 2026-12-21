@@ -65,7 +65,7 @@ exige.
 | Espaciado | ✅ | ✅ | ⏳ escala antigua (`--spacing-1…13`) |
 | Elevación | ✅ | ✅ | ⏳ sombras sueltas |
 | Desenfoque (`--blur-header`) | ✅ 24-11-2026 | ✅ | ✅ mismo valor (`blur(4.15px)`, blanco al 85 %), aún sin token |
-| Radios | ✅ 100 px, sin token (D-013) | ✅ | Pill 100 px; el Badge usa 16 px (pasa a 100 en la fase 4) |
+| Radios | ✅ Escala `radius/*` en Globals (D-031) | ✅ `--radius-*` | xs 4, m 16, l 20, xl 24, pill 100 |
 | Layout y grid | ✅ 4 estilos de grid (mobile 4 col, tablet 8, desktop 12, header desktop 12) | ✅ 26-11-2026 | ✅ (header: gutter 20 en la web, 24 en Figma) |
 | Iconos | ✅ 24 tipos × 3 tamaños (mismo dibujo escalado) | ✅ 26-11-2026; SVG de 20 px en `public/icons/<tipo>.svg` | ✅ |
 | Logos | ✅ | ✅ 26-11-2026 | ✅ |
@@ -84,7 +84,8 @@ Leyenda: ✅ hecho · 🟡 en curso · ⏳ pendiente · — no aplica.
 | Button | ✅ | ✅ 19-11-2026 | ✅ 26-11-2026 |
 | Icon button | ✅ | ✅ 19-11-2026 | ✅ 26-11-2026 (en la página del Button) |
 | Button back | ✅ | ✅ 19-11-2026 | ✅ 26-11-2026 |
-| Chat | ⏳ | ⏳ | ✅ 17-12-2026 |
+| Chat | ✅ | ✅ 21-12-2026 | ✅ 21-12-2026 |
+| Mascot | ✅ | ✅ 21-12-2026 | ✅ 21-12-2026 |
 | Card | ✅ | ✅ 26-11-2026 | ✅ 26-11-2026 |
 | Divider | ✅ | ✅ 23-11-2026 | ✅ 26-11-2026 |
 | Nav Footer | ✅ | ✅ 26-11-2026 | ✅ 26-11-2026 |

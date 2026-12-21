@@ -870,6 +870,31 @@
       "css": "--interaction-size-medium",
       "figma": "Component/interaction/size/medium",
       "px": 16
+    },
+    {
+      "css": "--radius-xs",
+      "figma": "Globals/radius/xs",
+      "px": 4
+    },
+    {
+      "css": "--radius-m",
+      "figma": "Globals/radius/m",
+      "px": 16
+    },
+    {
+      "css": "--radius-l",
+      "figma": "Globals/radius/l",
+      "px": 20
+    },
+    {
+      "css": "--radius-xl",
+      "figma": "Globals/radius/xl",
+      "px": 24
+    },
+    {
+      "css": "--radius-pill",
+      "figma": "Globals/radius/pill",
+      "px": 100
     }
   ],
   "typography": [

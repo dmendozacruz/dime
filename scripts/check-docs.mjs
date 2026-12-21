@@ -8,7 +8,7 @@ const root = new URL("../components/", import.meta.url).pathname;
 const problems = [];
 // Componentes publicados antes de diseñarse en Figma. Excepción temporal aprobada
 // por Diana (17-12-2026): quitar cada uno de aquí al añadir su figmaNode.
-const withoutFigma = new Set(["chat"]);
+const withoutFigma = new Set([]);
 const folders = readdirSync(root).filter((d) => d !== "shared" && statSync(join(root, d)).isDirectory());
 
 for (const dir of folders) {

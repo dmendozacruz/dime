@@ -1,5 +1,6 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { chatHTML } from "./chat.html.js";
+import "../mascot/mascot.css";
 import "./chat.css";
 import "./chat.js";
 
@@ -26,7 +27,7 @@ export const Conversation = {
   args: {
     suggestions: [],
     messages: [
-      { from: "bot", text: "Hola, soy Stella. Pregúntame por el trabajo de Diana." },
+      { from: "bot", text: "¡Hola! Soy Stella. Estoy aquí para ayudarte a descubrir el trabajo y la trayectoria de Diana Mendoza. ¿Qué te gustaría explorar?" },
       { from: "user", text: "¿Cómo trabajas la accesibilidad?" },
       { from: "bot", text: "La tengo en cuenta desde el principio. Reviso contraste, teclado y lector de pantalla antes de publicar." },
     ],
@@ -41,6 +42,14 @@ export const Thinking = {
       { from: "user", text: "¿Qué proyectos has hecho?" },
       { from: "bot", thinking: true },
     ],
+  },
+};
+
+export const Multiline = {
+  name: "Pregunta larga",
+  args: {
+    suggestions: [],
+    value: "Estoy montando un sistema de diseño para un equipo pequeño.\n¿Cómo decidió Diana qué componentes construir primero y cómo los documentó para que el equipo los usara sin preguntar?",
   },
 };
 
@@ -116,5 +125,40 @@ export const Suggestion = {
     await userEvent.click(canvas.getByRole("button", { name: "¿Qué proyectos has hecho?" }));
     await expect(sent).toBe("¿Qué proyectos has hecho?");
     await expect(canvas.queryByRole("list", { name: "Preguntas sugeridas" })).toBeNull();
+  },
+};
+
+/** Enter envía; Mayús+Enter baja de línea sin enviar. */
+export const EnterKey = {
+  name: "Enter y Mayús+Enter",
+  args: { suggestions: [] },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    let sent = "";
+    canvasElement.addEventListener("dime-chat-send", (e) => { sent = e.detail.text; });
+    const field = canvas.getByRole("textbox", { name: "Escribe tu pregunta" });
+    await userEvent.type(field, "Hola{Shift>}{Enter}{/Shift}Diana");
+    await expect(field).toHaveValue("Hola\nDiana");
+    await expect(sent).toBe("");
+    await userEvent.type(field, "{Enter}");
+    await expect(sent).toBe("Hola\nDiana");
+    await expect(field).toHaveValue("");
+  },
+};
+
+/** El botón de pausa para todas las mascotas del chat y lo dice con aria-pressed. */
+export const Pause = {
+  name: "Pausa del movimiento",
+  args: { open: false, greeting: true },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const pause = canvas.getByRole("button", { name: "Pausar el movimiento de Stella" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    await expect(pause).toHaveAttribute("aria-pressed", String(reduced));
+    await userEvent.click(pause);
+    await expect(pause).toHaveAttribute("aria-pressed", "true");
+    for (const m of canvasElement.querySelectorAll("dime-mascot")) await expect(m.dataset.motion).toBe("off");
+    await userEvent.click(pause);
+    await expect(pause).toHaveAttribute("aria-pressed", String(reduced));
   },
 };

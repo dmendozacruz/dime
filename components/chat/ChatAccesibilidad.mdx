@@ -8,7 +8,7 @@ import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
 
 # Chat
 
-<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." updated="17-12-2026" />
+<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." figmaNode="829:311" updated="21-12-2026" />
 
 <ComponentTabs component="chat" current="accesibilidad" />
 
@@ -22,6 +22,8 @@ Sigue el patrón [Dialog de la APG](https://www.w3.org/WAI/ARIA/apg/patterns/dia
     <tr><td><kbd>Enter</kbd> o <kbd>Espacio</kbd> en el botón</td><td>Abre el chat y el foco pasa al campo.</td></tr>
     <tr><td><kbd>Tab</kbd> · <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Recorre el panel. Con <code>modal</code>, del último elemento vuelve al primero.</td></tr>
     <tr><td><kbd>Enter</kbd> en el campo</td><td>Envía la pregunta. Si está vacío, sale el error.</td></tr>
+    <tr><td><kbd>Mayús</kbd> + <kbd>Enter</kbd> en el campo</td><td>Baja de línea sin enviar.</td></tr>
+    <tr><td><kbd>Enter</kbd> o <kbd>Espacio</kbd> en la pausa</td><td>Para o reanuda el movimiento de la mascota.</td></tr>
     <tr><td><kbd>Escape</kbd></td><td>Cierra el panel y devuelve el foco al botón. Con el panel cerrado, quita el saludo.</td></tr>
   </tbody>
 </ScrollTable>
@@ -34,13 +36,15 @@ Sigue el patrón [Dialog de la APG](https://www.w3.org/WAI/ARIA/apg/patterns/dia
 - **Botón que abre:** `aria-expanded` dice si el panel está abierto. El saludo es su descripción.
 - **Ampliar:** `aria-expanded` anuncia si el panel está ampliado o no.
 - **Micrófono:** es un botón con `aria-pressed`, que dice si está dictando.
-- **Campo:** su nombre es «Escribe tu pregunta». El texto de ayuda que se ve está oculto al lector, para que VoiceOver no lo lea dos veces.
+- **Pausa:** es un botón con `aria-pressed` y el nombre «Pausar el movimiento de Stella». Va fuera del botón que abre, porque un botón no puede ir dentro de otro.
+- **Mascota:** es decorativa (`aria-hidden`). El nombre del asistente y su rol están en texto en la cabecera.
+- **Campo:** un `textarea` de una fila que crece. Su nombre es «Escribe tu pregunta». El texto de ayuda que se ve está oculto al lector, para que VoiceOver no lo lea dos veces.
 - **Conversación:** es una región con nombre y recibe el foco, para poder leerla y desplazarla con el teclado. Cada mensaje empieza, solo para el lector, por quién lo dice.
 - **Iconos:** son decorativos. El nombre lo da siempre el botón.
 
 ## Errores
 
-El error se ve debajo del campo y se anuncia con `role="status"` (WCAG 3.3.1 y 4.1.3). El nodo existe siempre, vacío, y se vacía antes de rellenarlo para que se vuelva a anunciar si se repite. Se quita al empezar a escribir.
+El error se ve debajo del campo, con el icono danger delante para que no dependa solo del color (WCAG 1.4.1), y se anuncia con `role="status"` (WCAG 3.3.1 y 4.1.3). El nodo existe siempre, vacío, y se vacía antes de rellenarlo para que se vuelva a anunciar si se repite. Se quita al empezar a escribir.
 
 <Canvas of={Stories.EmptySubmit} />
 
@@ -66,7 +70,8 @@ Las pautas se aplican al escribir y revisar los textos. Las básicas (frases cor
 
 ## Movimiento
 
-Con «reducir movimiento», los puntos de espera se quedan quietos.
+- La mascota flota, pestañea, mira a los lados y salta al abrir. Como se mueve más de cinco segundos sin que nadie la active, el botón de pausa la para en todo el chat (WCAG 2.2.2, D-020). En escritorio sale con el cursor y con el foco del teclado, y en táctil se ve siempre.
+- Con «reducir movimiento» la mascota no se mueve y la pausa empieza pulsada. Los puntos de espera y las barras del micrófono se quedan quietos.
 
 ## Comprobaciones
 
@@ -75,6 +80,8 @@ Con «reducir movimiento», los puntos de espera se quedan quietos.
 - addon-a11y (axe) en todas las stories, con `parameters.a11y.test = "error"`.
 - Story *Teclado*: abre con Enter, el foco no se sale con Tab, ampliar cambia su estado y Escape devuelve el foco al botón.
 - Story *Enviar sin texto*: el error aparece, se anuncia en un `status` y se quita al escribir.
+- Story *Enter y Mayús+Enter*: Mayús+Enter baja de línea sin enviar y Enter envía.
+- Story *Pausa del movimiento*: la pausa cambia `aria-pressed` y para todas las mascotas.
 
 **Manuales, en cada página donde se use**
 

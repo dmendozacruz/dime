@@ -1,0 +1,35 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { ComponentTabs } from "../../docs/blocks/ComponentTabs.jsx";
+import { ComponentHeader } from "../../docs/blocks/ComponentHeader.jsx";
+import * as Stories from "./mascot.stories.js";
+
+<Meta title="Componentes/Mascot/Accesibilidad" />
+
+# Mascot
+
+<ComponentHeader description="La mascota de Stella, el asterisco amarillo de DIME con volumen y ojos. Flota, pestañea, mira a los lados y salta de alegría." figmaNode="835:27" updated="21-12-2026" />
+
+<ComponentTabs component="mascot" current="accesibilidad" />
+
+La mascota es decorativa y no recibe el foco.
+
+## Roles, nombres y estados
+
+- **Decorativa:** lleva `aria-hidden="true"`, así que el lector de pantalla no la lee. Lo que haga falta saber de Stella va en texto, como el nombre y el rol de la cabecera del Chat.
+- **Sin teclado:** no es interactiva. Si va dentro de un botón, el nombre accesible es el del botón.
+
+## Movimiento
+
+- **Se para con `paused`.** Flotar, pestañear, mirar a los lados y saltar se detienen. Los ojos contentos sí cambian, sin moverse.
+- **Respeta «reducir movimiento» del sistema**, también si cambia con la página abierta.
+- **Control de pausa:** si la mascota se mueve más de cinco segundos sin que nadie la active, quien la usa pone cerca un botón para pausarla (WCAG 2.2.2). El Chat lo lleva en el botón que lo abre.
+
+<Canvas of={Stories.Paused} />
+
+## Contraste
+
+No transmite información, así que no tiene un contraste mínimo. Los ojos casi negros sobre el amarillo se distinguen bien.
+
+## En tablet y mobile
+
+Igual que en escritorio. En táctil no hay hover, así que el botón de pausa del Chat se ve siempre.

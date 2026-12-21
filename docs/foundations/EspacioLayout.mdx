@@ -1,11 +1,11 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { SpaceScale, SizeScale, Elevation, Blur } from "../blocks/SpaceTokens.jsx";
+import { SpaceScale, SizeScale } from "../blocks/SpaceTokens.jsx";
 
-<Meta title="Foundations/Espacio y layout" />
+<Meta title="Foundations/Espacio y radio" />
 
-# Espacio y layout
+# Espacio y radio
 
-Tokens de espaciado, tamaño, radio y sombra que mantienen el ritmo y la profundidad de la interfaz. Todos los valores están en `rem` (con su equivalente en px) para que crezcan si la persona aumenta el tamaño de letra del navegador.
+Tokens de espaciado, tamaño y radio que mantienen el ritmo de la interfaz. Todos los valores están en `rem` (con su equivalente en px) para que crezcan si la persona aumenta el tamaño de letra del navegador.
 
 ## Espaciado
 
@@ -33,51 +33,17 @@ No se usa para separar elementos: para eso está el espaciado. Úsala para medid
 
 ## Radios
 
-DIME usa **un único radio: 100 px**, que convierte en píldora los botones y las etiquetas (labels). El resto de elementos no lleva esquinas redondeadas: las imágenes y capturas de producto tampoco.
+Una escala corta de radios, con el nombre de Figma (`radius/m` es `--radius-m`).
 
-No hay token de radio: con un solo valor, un token no aporta nada. Se escribe directamente en el CSS del componente, comentado:
+<table>
+  <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+  <tbody><tr><td><code>--radius-xs</code></td><td>4 px</td><td>La esquina recta de los mensajes del Chat</td></tr><tr><td><code>--radius-m</code></td><td>16 px</td><td>El campo del Chat</td></tr><tr><td><code>--radius-l</code></td><td>20 px</td><td>Los mensajes y el globo de saludo del Chat</td></tr><tr><td><code>--radius-xl</code></td><td>24 px</td><td>El panel del Chat</td></tr><tr><td><code>--radius-pill</code></td><td>100 px</td><td>Botones, etiquetas y campos en forma de píldora</td></tr></tbody>
+</table>
+
+Los círculos (avatares y botones redondos) usan `50%`, que no forma parte de la escala. Las imágenes y capturas de producto no llevan esquinas redondeadas.
 
 ```css
 .button {
-  border-radius: 100px; /* píldora: único radio de DIME */
+  border-radius: var(--radius-pill);
 }
 ```
-
-Si algún día aparece un segundo radio en Figma, se crea la escala de tokens y este valor pasa a ser uno de ellos.
-
-## Elevación
-
-Sombras que separan un elemento del fondo. Cuanto más alto el nivel, más flota el elemento.
-
-```css
-.captura-destacada {
-  box-shadow: var(--elevation-m);
-}
-```
-
-Una sombra nunca es el único indicador de que algo es interactivo o está seleccionado: en modo de alto contraste las sombras desaparecen.
-
-<Elevation />
-
-## Desenfoque
-
-Desenfoque del fondo del header: deja ver, borroso, el contenido que pasa por debajo. Siempre va con un fondo semitransparente (`background/default` al 85 %); el desenfoque solo no basta.
-
-```css
-.site-header {
-  background: color-mix(in srgb, var(--color-background-default) 85%, transparent);
-  backdrop-filter: var(--blur-header);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-header {
-    background: var(--color-background-default);
-    backdrop-filter: none;
-  }
-}
-```
-
-El texto que va encima tiene que leerse igual sin el desenfoque: si el navegador no lo soporta o la persona pide menos transparencia, el fondo queda sólido.
-
-<Blur />
-

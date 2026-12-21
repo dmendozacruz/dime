@@ -1,0 +1,63 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import { ComponentTabs } from "../../docs/blocks/ComponentTabs.jsx";
+import { ComponentHeader } from "../../docs/blocks/ComponentHeader.jsx";
+import * as Stories from "./mascot.stories.js";
+import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
+
+<Meta title="Componentes/Mascot/Código" />
+
+# Mascot
+
+<ComponentHeader description="La mascota de Stella, el asterisco amarillo de DIME con volumen y ojos. Flota, pestañea, mira a los lados y salta de alegría." figmaNode="835:27" updated="21-12-2026" />
+
+<ComponentTabs component="mascot" current="codigo" />
+
+El web component `<dime-mascot>` dibuja la mascota con WebGL, sin librerías. El CSS está en `components/mascot/mascot.css` y el script en `components/mascot/mascot.js`.
+
+## Componente en vivo
+
+<Canvas of={Stories.Default} sourceState="shown" />
+
+<Controls of={Stories.Default} />
+
+## Variantes
+
+### Tamaños
+
+<Canvas of={Stories.Sizes} sourceState="shown" />
+
+### Sobre fondo oscuro
+
+<Canvas of={Stories.OnDark} sourceState="shown" />
+
+### Sin WebGL
+
+<Canvas of={Stories.Flat} sourceState="shown" />
+
+## API
+
+<ScrollTable>
+  <thead><tr><th>Qué</th><th>Tipo</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td><code>--dime-mascot-size</code></td><td>Propiedad CSS</td><td>Tamaño. 88 px por defecto.</td></tr>
+    <tr><td><code>.dime-mascot--float</code></td><td>Clase</td><td>Flota arriba y abajo.</td></tr>
+    <tr><td><code>.dime-mascot--shadow</code></td><td>Clase</td><td>Sombra en el suelo.</td></tr>
+    <tr><td><code>.dime-mascot--on-dark</code></td><td>Clase</td><td>Sombra clara para fondos oscuros.</td></tr>
+    <tr><td><code>paused</code></td><td>Atributo y propiedad</td><td>Detiene el movimiento.</td></tr>
+    <tr><td><code>flat</code></td><td>Atributo</td><td>Muestra el asterisco plano.</td></tr>
+    <tr><td><code>src</code></td><td>Atributo</td><td>Otra ruta para la silueta, si se sirve desde otro sitio.</td></tr>
+    <tr><td><code>cheer()</code></td><td>Método</td><td>Salto de alegría con los ojos contentos, por ejemplo al abrir el Chat.</td></tr>
+    <tr><td><code>motionOff</code></td><td>Propiedad (lectura)</td><td><code>true</code> si está en pausa o el sistema pide reducir movimiento.</td></tr>
+  </tbody>
+</ScrollTable>
+
+## Cómo se dibuja
+
+- **Una silueta.** `stella-silueta.png` guarda la distancia a los bordes del asterisco en dos canales de color. No se puede comprimir con pérdida ni convertir a otro formato.
+- **Un solo contexto WebGL.** Todas las mascotas de la página lo comparten: cada una dibuja su estado en él y lo copia a su propio canvas.
+- **Sin WebGL**, o si la silueta no carga, se ve el asterisco plano del set de iconos.
+- **Solo dibuja cuando cambia algo** (mirar, pestañear, saltar). Flotar es una animación CSS.
+
+## En tablet y mobile
+
+Se comporta igual en todos los tamaños de pantalla. El tamaño lo decide quien la usa.

@@ -27,6 +27,7 @@ function cssName(collection, name, type) {
   if (type === "COLOR") return `--color-${slug(name)}`;
   if (collection === "Globals" && name.startsWith("size/")) return `--size-${slug(name.slice(5))}`;
   if (collection === "Globals" && name.startsWith("space/")) return `--space-${slug(name.slice(6))}`;
+  if (collection === "Globals" && name.startsWith("radius/")) return `--radius-${slug(name.slice(7))}`;
   if (collection === "Typography") {
     if (name === "font-family") return "--font-family-base";
     if (name.startsWith("size/")) return `--font-size-${slug(name.slice(5))}`;
@@ -59,6 +60,7 @@ const groups = [
   ["Color · semánticos", (v) => v.type === "COLOR" && v.collection === "Alias" && !v.name.startsWith("feedback/")],
   ["Tamaños (escala base)", (v) => v.css.startsWith("--size-")],
   ["Espaciado", (v) => v.css.startsWith("--space-")],
+  ["Radios", (v) => v.css.startsWith("--radius-")],
   ["Tipografía", (v) => v.collection === "Typography"],
   ["Componentes · interacción", (v) => v.collection === "Component"],
 ];

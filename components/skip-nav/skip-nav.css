@@ -12,7 +12,7 @@
   align-items: center;
   padding: calc(var(--space-2) - 1px) calc(var(--space-4) - 1px); /* 8px 16px con el borde dentro: 40px */
   border: 1px solid var(--color-border-default);
-  border-radius: 100px; /* píldora */
+  border-radius: var(--radius-pill);
   background: var(--color-background-brand);
   color: var(--color-content-inverse);
   font-family: var(--font-family-base);

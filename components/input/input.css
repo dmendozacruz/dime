@@ -32,7 +32,7 @@
   padding: 0 calc(var(--space-3) - 1px) 0 calc(var(--space-5) - 1px); /* 12px y 20px con el borde dentro */
   box-sizing: border-box;
   border: 1px solid var(--color-border-medium);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   background: var(--color-background-default);
 }
 
@@ -123,7 +123,7 @@
   padding: var(--space-1);
   box-sizing: border-box;
   border: 0;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   background: var(--color-background-default);
   color: var(--color-content-default);
   cursor: pointer;

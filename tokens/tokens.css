@@ -117,6 +117,13 @@
   --space-15: 10rem; /* 160px */
   --space-16: 12rem; /* 192px */
 
+  /* Radios */
+  --radius-xs: 0.25rem; /* 4px */
+  --radius-m: 1rem; /* 16px */
+  --radius-l: 1.25rem; /* 20px */
+  --radius-xl: 1.5rem; /* 24px */
+  --radius-pill: 6.25rem; /* 100px */
+
   /* Tipografía */
   --font-family-base: "ABC Monument Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-weight-bold: 700;

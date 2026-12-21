@@ -43,27 +43,83 @@
   white-space: nowrap;
 }
 
-/* ---------- Botón que abre el chat */
+/* ---------- Botón que abre el chat: la mascota, con su botón de pausa al lado */
+.dime-chat__launch {
+  position: relative;
+}
+
 .dime-chat__launcher {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.dime-chat__mascot .dime-mascot__art {
+  transition: transform 0.2s;
+}
+
+.dime-chat__launcher:hover .dime-chat__mascot .dime-mascot__art,
+.dime-chat__launcher:focus-visible .dime-chat__mascot .dime-mascot__art {
+  transform: scale(1.06);
+}
+
+/* Pausa del movimiento (WCAG 2.2.2): zona de 44 px y círculo visible de 24 px.
+   Escritorio: sale con el cursor y con el foco del teclado. Táctil: siempre. */
+.dime-chat__pause {
+  position: absolute;
+  right: calc(-1 * var(--space-3));
+  bottom: calc(-1 * var(--space-3));
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: var(--size-64);
-  height: var(--size-64);
+  width: 2.75rem; /* 44px */
+  height: 2.75rem;
   padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.dime-chat__launch:hover .dime-chat__pause,
+.dime-chat__launch:focus-within .dime-chat__pause,
+.dime-chat__pause[aria-pressed="true"] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .dime-chat__pause {
+    opacity: 1;
+  }
+}
+
+.dime-chat__pause::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: var(--size-24);
+  height: var(--size-24);
   box-sizing: border-box;
   border: 1px solid var(--color-border-default);
   border-radius: 50%;
   background: var(--color-background-default);
-  box-shadow: var(--elevation-m);
 }
 
-.dime-chat__launcher:hover {
-  background: var(--color-background-hover);
+.dime-chat__pause svg {
+  grid-area: 1 / 1;
+  width: var(--size-12);
+  height: var(--size-12);
 }
 
-.dime-chat__launcher svg {
-  width: var(--size-32);
-  height: var(--size-32);
+.dime-chat__play-icon,
+.dime-chat__pause[aria-pressed="true"] .dime-chat__pause-icon {
+  display: none;
+}
+
+.dime-chat__pause[aria-pressed="true"] .dime-chat__play-icon {
+  display: block;
 }
 
 /* ---------- Globo de saludo */
@@ -72,7 +128,7 @@
   max-width: 16.25rem; /* 260px */
   margin: 0;
   padding: var(--space-3) var(--space-5);
-  border-radius: 20px;
+  border-radius: var(--radius-l);
   background: var(--color-background-default);
   box-shadow: var(--elevation-m);
   font-size: var(--font-size-body-m);
@@ -96,9 +152,9 @@
   display: flex;
   flex-direction: column;
   width: min(23.75rem, 100%); /* 380px */
-  height: min(36rem, calc(100dvh - var(--space-12)));
+  height: min(40rem, calc(100dvh - var(--space-12))); /* 640px */
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
   background: var(--color-background-default);
   box-shadow: var(--elevation-m);
 }
@@ -126,9 +182,7 @@
 }
 
 .dime-chat__avatar {
-  flex: none;
-  width: var(--size-32);
-  height: var(--size-32);
+  margin-left: calc(-1 * var(--space-1));
 }
 
 .dime-chat__who {
@@ -186,7 +240,23 @@
   min-height: 0;
   overflow: auto;
   padding: var(--space-4) var(--space-4) var(--space-2);
-  border-radius: var(--space-2);
+  border-radius: var(--radius-m);
+}
+
+/* Bienvenida: aviso de sistema en píldora y la mascota grande sobre el saludo. */
+.dime-chat__system {
+  width: fit-content;
+  margin: 0 auto var(--space-2);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-background-subtle);
+  color: var(--color-content-subtle);
+  font-size: var(--font-size-label-m);
+  line-height: var(--line-height-label-m);
+}
+
+.dime-chat__hero {
+  margin: 0 auto var(--space-4);
 }
 
 .dime-chat__body:focus-visible {
@@ -205,7 +275,7 @@
   margin: 0;
   padding: var(--space-3) var(--space-4);
   box-sizing: border-box;
-  border-radius: 4px 20px 20px 20px;
+  border-radius: var(--radius-xs) var(--radius-l) var(--radius-l) var(--radius-l);
   background: var(--color-background-subtle);
   font-size: var(--font-size-body-m);
   line-height: var(--line-height-body-m);
@@ -213,9 +283,14 @@
   overflow-wrap: anywhere;
 }
 
+/* El saludo de la bienvenida ocupa todo el ancho. */
+.dime-chat__message--hello {
+  max-width: 100%;
+}
+
 .dime-chat__message--user {
   align-self: flex-end;
-  border-radius: 20px 20px 4px 20px;
+  border-radius: var(--radius-l) var(--radius-l) var(--radius-xs) var(--radius-l);
   background: var(--color-yellow-50);
 }
 
@@ -268,7 +343,7 @@
   min-height: var(--size-48);
   padding: var(--space-3) var(--space-1);
   border: 0;
-  border-radius: var(--space-2);
+  border-radius: var(--radius-xs);
   background: transparent;
   font-size: var(--font-size-body-m) !important;
   line-height: var(--line-height-body-m) !important;
@@ -289,25 +364,25 @@
   height: var(--size-20);
 }
 
-/* ---------- Campo: píldora con el micrófono y el botón de enviar */
+/* ---------- Campo: crece con el texto; el texto arriba y los botones debajo.
+   Radio m: con varias líneas la píldora no cabe. */
 .dime-chat__form {
   display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 3.25rem; /* 52px */
+  flex-direction: column;
+  gap: var(--space-2);
   margin: var(--space-2) var(--space-4);
-  padding: 0 var(--space-1) 0 var(--space-5);
+  padding: calc(var(--space-3) - 1px); /* 12px con el borde dentro */
   border: 1px solid var(--color-border-medium);
-  border-radius: 100px;
+  border-radius: var(--radius-m);
   background: var(--color-background-default);
 }
 
 .dime-chat__form:hover,
-.dime-chat__form:has(input:not(:placeholder-shown)) {
+.dime-chat__form:has(textarea:not(:placeholder-shown)) {
   border-color: var(--color-border-default);
 }
 
-.dime-chat__form:has(input:focus-visible) {
+.dime-chat__form:has(textarea:focus-visible) {
   border-color: var(--color-border-default);
   outline: 2px solid transparent;
   box-shadow: 0 0 0 2px var(--dime-focus-gap, var(--color-background-default)), 0 0 0 4px var(--color-focus-ring-inner), 0 0 0 6px var(--color-focus-ring);
@@ -316,21 +391,25 @@
 .dime-chat__field {
   position: relative;
   display: flex;
-  flex: 1;
   min-width: 0;
 }
 
-.dime-chat__field input {
+/* Hasta 5 líneas; a partir de ahí, scroll dentro del campo. */
+.dime-chat__field textarea {
   flex: 1;
+  box-sizing: border-box;
   min-width: 0;
+  max-height: calc(5 * var(--line-height-body-m) + var(--space-2));
   margin: 0;
-  padding: var(--space-2) 0;
+  padding: var(--space-1) var(--space-2);
   border: 0;
   outline: none;
   background: transparent;
   color: var(--color-content-default);
   font-family: inherit;
   font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
+  resize: none;
 }
 
 /* El texto de ayuda va aparte, oculto al lector: así no se lee dos veces. */
@@ -338,16 +417,95 @@
   position: absolute;
   inset: 0;
   display: none;
-  align-content: center;
   overflow: hidden;
+  padding: var(--space-1) var(--space-2);
   white-space: nowrap;
   color: var(--color-content-subtle);
   font-size: var(--font-size-body-m);
+  line-height: var(--line-height-body-m);
   pointer-events: none;
 }
 
-.dime-chat__field input:placeholder-shown + .dime-chat__hint {
+.dime-chat__field textarea:placeholder-shown + .dime-chat__hint {
   display: block;
+}
+
+.dime-chat__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* Dictando: el micrófono pasa a barritas que suben y bajan, con un halo que late. */
+.dime-chat__mic {
+  position: relative;
+}
+
+.dime-chat__mic svg,
+.dime-chat__bars {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.dime-chat__bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 1.125rem; /* 18px */
+  opacity: 0;
+  transform: scale(0.25);
+}
+
+.dime-chat__bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.35);
+}
+
+.dime-chat__mic[aria-pressed="true"] svg {
+  opacity: 0;
+  transform: scale(0.25);
+}
+
+.dime-chat__mic[aria-pressed="true"] .dime-chat__bars {
+  opacity: 1;
+  transform: none;
+}
+
+.dime-chat__mic[aria-pressed="true"] .dime-chat__bars i {
+  animation: dime-chat-bar 0.9s ease-in-out infinite;
+}
+
+.dime-chat__mic[aria-pressed="true"] .dime-chat__bars i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.dime-chat__mic[aria-pressed="true"] .dime-chat__bars i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+@keyframes dime-chat-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.dime-chat__mic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dime-chat__mic[aria-pressed="true"]::after {
+  animation: dime-chat-halo 1.4s ease-out infinite;
+}
+
+@keyframes dime-chat-halo {
+  from { box-shadow: 0 0 0 0 rgba(26, 26, 26, 0.35); }
+  to { box-shadow: 0 0 0 7px rgba(26, 26, 26, 0); }
 }
 
 .dime-chat__send {
@@ -374,11 +532,23 @@
 
 /* El nodo del error existe siempre (vacío) para que se anuncie al rellenarlo. */
 .dime-chat__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
   margin: 0;
   padding: 0 var(--space-6);
   color: var(--color-feedback-error-content);
-  font-size: var(--font-size-label-m);
-  line-height: var(--line-height-label-m);
+  font-size: var(--font-size-body-s);
+  line-height: var(--line-height-body-s);
+}
+
+/* Icono de peligro en el color del borde de error, centrado con la primera línea. */
+.dime-chat__error-icon {
+  flex: none;
+  width: var(--size-20);
+  height: var(--size-20);
+  margin-top: calc((var(--line-height-body-s) - var(--size-20)) / 2);
+  color: var(--color-feedback-error-border);
 }
 
 .dime-chat__error:not(:empty) {
@@ -394,6 +564,14 @@
 
 .dime-chat__notice a {
   color: inherit;
+}
+
+/* ---------- Táctil y móvil: con el teclado abierto queda poco alto, así que el campo
+   crece hasta 3 líneas para que se siga viendo la conversación. */
+@media (max-width: 48rem), (pointer: coarse) {
+  .dime-chat__field textarea {
+    max-height: calc(3 * var(--line-height-body-m) + var(--space-2));
+  }
 }
 
 /* ---------- Móvil: el panel abierto ocupa toda la pantalla. */
@@ -418,8 +596,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dime-chat__dots i {
+  .dime-chat__dots i,
+  .dime-chat__mic[aria-pressed="true"] .dime-chat__bars i,
+  .dime-chat__mic[aria-pressed="true"]::after {
     animation: none;
+  }
+
+  .dime-chat__mic[aria-pressed="true"] .dime-chat__bars i {
+    transform: scaleY(0.7);
+  }
+
+  .dime-chat__mic svg,
+  .dime-chat__bars,
+  .dime-chat__pause,
+  .dime-chat__mascot .dime-mascot__art {
+    transition: none;
+  }
+
+  .dime-chat__launcher:hover .dime-chat__mascot .dime-mascot__art,
+  .dime-chat__launcher:focus-visible .dime-chat__mascot .dime-mascot__art {
+    transform: none;
   }
 }
 

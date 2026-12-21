@@ -20,7 +20,7 @@ const preview = {
     },
     options: {
       storySort: {
-        order: ["Introducción", "Primeros pasos", "Identidad", "Gobernanza", ["Resumen", "El gate", "Cómo se trabaja"], "Changelog", "Mapa del sistema", "Foundations", ["Color", "Tipografía", "Espacio y layout", "Primitivos", "Iconos", "Logos"], "Componentes", ["*", ["Uso", "Código", "Accesibilidad", "Ejemplos"]]],
+        order: ["Introducción", "Primeros pasos", "Identidad", "Gobernanza", ["Resumen", "El gate", "Cómo se trabaja"], "Changelog", "Mapa del sistema", "Foundations", ["Color", "Tipografía", "Espacio y radio", "Elevación y desenfoque", "Layout y grid", "Primitivos", "Iconos", "Logos", "Accesibilidad"], "Componentes", ["*", ["Uso", "Código", "Accesibilidad", "Ejemplos"]]],
       },
     },
     a11y: { test: "todo" },

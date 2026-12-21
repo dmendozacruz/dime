@@ -8,7 +8,7 @@ import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
 
 # Chat
 
-<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." updated="17-12-2026" />
+<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." figmaNode="829:311" updated="21-12-2026" />
 
 <ComponentTabs component="chat" current="codigo" />
 
@@ -34,9 +34,15 @@ HTML, CSS y el web component `<dime-chat>`. El CSS está en `components/chat/cha
 
 ### Dictando
 
-El micrófono lleva `aria-pressed="true"` y el texto de ayuda cambia a «Te escucho…».
+El micrófono lleva `aria-pressed="true"`, su icono pasa a tres barras que suben y bajan y el texto de ayuda cambia a «Escuchando…».
 
 <Canvas of={Stories.Listening} />
+
+### Pregunta larga
+
+El campo crece con el texto hasta 5 líneas (3 en móvil y táctil) y después hace scroll. Enter envía y Mayús+Enter baja de línea.
+
+<Canvas of={Stories.Multiline} />
 
 ### Error: sin texto
 
@@ -48,7 +54,7 @@ El micrófono lleva `aria-pressed="true"` y el texto de ayuda cambia a «Te escu
 
 ## Responsive
 
-Con `.dime-chat--floating` el chat va fijo abajo a la derecha. Hasta 768 px (`48rem`) el panel abierto ocupa toda la pantalla y se oculta el botón de ampliar.
+Con `.dime-chat--floating` el chat va fijo abajo a la derecha. Hasta 768 px (`48rem`) el panel abierto ocupa toda la pantalla y se oculta el botón de ampliar. En móvil y en táctil el campo crece hasta 3 líneas, para que con el teclado abierto se siga viendo la conversación, y el botón de pausa se ve siempre.
 
 <Canvas of={Stories.Mobile} />
 
@@ -61,14 +67,22 @@ Con `.dime-chat--floating` el chat va fijo abajo a la derecha. Hasta 768 px (`48
     <div class="dime-chat__panel" role="dialog" aria-labelledby="chat-title" hidden>
       <div class="dime-chat__header">…</div>
       <div class="dime-chat__body" role="region" tabindex="0" aria-label="Conversación">
+        <p class="dime-chat__system">Stella se ha conectado al chat</p>
+        <dime-mascot class="dime-mascot dime-mascot--float dime-mascot--shadow dime-chat__hero">…</dime-mascot>
         <div class="dime-chat__messages">…</div>
         <ul class="dime-chat__suggestions" role="list">…</ul>
       </div>
-      <form class="dime-chat__form" novalidate>…</form>
+      <form class="dime-chat__form" novalidate>
+        <span class="dime-chat__field"><textarea rows="1" …></textarea>…</span>
+        <div class="dime-chat__actions">…micrófono y enviar…</div>
+      </form>
       <p class="dime-chat__error" role="status"></p>
       <p class="dime-chat__notice">…</p>
     </div>
-    <button class="dime-chat__launcher" aria-expanded="false">…</button>
+    <div class="dime-chat__launch">
+      <button class="dime-chat__launcher" aria-expanded="false"><dime-mascot …>…</dime-mascot></button>
+      <button class="dime-chat__pause" aria-pressed="false" aria-label="Pausar el movimiento de Stella">…</button>
+    </div>
   </div>
 </dime-chat>
 ```
@@ -82,6 +96,7 @@ Con `.dime-chat--floating` el chat va fijo abajo a la derecha. Hasta 768 px (`48
     <tr><td><code>.dime-chat--floating</code></td><td>Fijo abajo a la derecha, por debajo del header y del menú.</td></tr>
     <tr><td><code>.dime-chat__panel--expanded</code></td><td>Panel ampliado a 720 px. Lo pone y lo quita <code>&lt;dime-chat&gt;</code>.</td></tr>
     <tr><td><code>.dime-chat__message--bot</code> · <code>--user</code></td><td>Mensaje del asistente o de la persona.</td></tr>
+    <tr><td><code>.dime-chat__message--hello</code></td><td>Saludo de la bienvenida, a todo el ancho.</td></tr>
   </tbody>
 </ScrollTable>
 
@@ -94,7 +109,8 @@ Con `.dime-chat--floating` el chat va fijo abajo a la derecha. Hasta 768 px (`48
     <tr><td><code>--color-background-subtle</code> · <code>--color-yellow-50</code></td><td>Mensajes del asistente y de la persona.</td></tr>
     <tr><td><code>--color-border-medium</code> · <code>--color-border-default</code></td><td>Borde del campo, en reposo y con texto o foco.</td></tr>
     <tr><td><code>--color-background-brand</code> · <code>--color-content-inverse</code></td><td>Botón de enviar y micrófono activo.</td></tr>
-    <tr><td><code>--color-feedback-error-content</code></td><td>Mensaje de error.</td></tr>
+    <tr><td><code>--color-feedback-error-content</code> · <code>--color-feedback-error-border</code></td><td>Mensaje de error y su icono.</td></tr>
+    <tr><td><code>--radius-xs</code> · <code>--radius-m</code> · <code>--radius-l</code> · <code>--radius-xl</code> · <code>--radius-pill</code></td><td>Esquina de los mensajes, campo, mensajes y saludo, panel, y aviso de sistema.</td></tr>
     <tr><td><code>--color-focus-ring-inner</code> · <code>--color-focus-ring</code></td><td>Doble anillo de foco.</td></tr>
   </tbody>
 </ScrollTable>
@@ -127,6 +143,8 @@ chat.addEventListener("dime-chat-mic", () => {
     <tr><td><code>addMessage(&#123; from, text, thinking &#125;)</code></td><td>Añade un mensaje y devuelve el elemento. El texto se escapa.</td></tr>
     <tr><td><code>showError(texto)</code></td><td>Muestra y anuncia un error bajo el campo. Con <code>""</code> lo quita.</td></tr>
     <tr><td><code>setListening(boolean)</code></td><td>Pone o quita el estado Dictando.</td></tr>
+    <tr><td><code>setValue(texto)</code></td><td>Escribe en el campo (por ejemplo, lo que se va dictando) y ajusta su alto.</td></tr>
+    <tr><td><code>setPaused(boolean)</code> · <code>paused</code></td><td>Pausa o reanuda todas las mascotas del chat, como el botón de pausa.</td></tr>
     <tr><td><code>dime-chat-send</code></td><td>Evento. La persona ha enviado una pregunta, en <code>detail.text</code>.</td></tr>
     <tr><td><code>dime-chat-mic</code></td><td>Evento. La persona ha pulsado el micrófono.</td></tr>
   </tbody>
@@ -135,3 +153,4 @@ chat.addEventListener("dime-chat-mic", () => {
 ## Historial
 
 - 17-12-2026: primera versión en Storybook.
+- 21-12-2026: la mascota (Mascot) en el botón, la cabecera y la bienvenida, botón de pausa, campo de varias líneas, barras al dictar, error con icono, textos nuevos y radios de la escala.

@@ -1,0 +1,67 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ComponentTabs } from "../../docs/blocks/ComponentTabs.jsx";
+import { ComponentHeader } from "../../docs/blocks/ComponentHeader.jsx";
+import { DoDont } from "../../docs/blocks/DoDont.jsx";
+import { Overview } from "../shared/Demo.jsx";
+import { mascotHTML as m } from "./mascot.stories.js";
+import { ScrollTable } from "../../docs/blocks/ScrollTable.jsx";
+
+<Meta title="Componentes/Mascot/Uso" />
+
+# Mascot
+
+<ComponentHeader description="La mascota de Stella, el asterisco amarillo de DIME con volumen y ojos. Flota, pestañea, mira a los lados y salta de alegría." figmaNode="835:27" updated="21-12-2026" />
+
+<ComponentTabs component="mascot" current="uso" />
+
+## Overview
+
+Los tres tamaños que usa el Chat, en pausa.
+
+<Overview light={[40, 72, 88].map((size) => m({ size, float: size > 40, shadow: size > 40, paused: true }))} />
+
+## Anatomía
+
+<ScrollTable>
+  <thead><tr><th>Nº</th><th>Parte</th><th>Qué es</th><th>Estilo y token</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><strong>Asterisco</strong></td><td>El asterisco de la marca con volumen, dibujado en 3D a partir de una silueta.</td><td>Amarillo de la marca, con brillo y textura de fibra</td></tr>
+    <tr><td>2</td><td><strong>Ojos</strong></td><td>Dos óvalos con brillo. Pestañean, miran a los lados y se vuelven arcos contentos al saltar.</td><td>Casi negro con brillo blanco</td></tr>
+    <tr><td>3</td><td><strong>Sombra</strong></td><td>Opcional. Elipse difuminada en el suelo, que se encoge cuando la mascota sube.</td><td>Negro al 22 %; clara sobre fondo oscuro</td></tr>
+  </tbody>
+</ScrollTable>
+
+## Tamaños
+
+<ScrollTable>
+  <thead><tr><th>Tamaño</th><th>Dónde</th><th>Flota y sombra</th></tr></thead>
+  <tbody>
+    <tr><td>40 px</td><td>Avatar en una cabecera</td><td>No</td></tr>
+    <tr><td>72 px</td><td>Bienvenida dentro de un panel</td><td>Sí</td></tr>
+    <tr><td>88 px</td><td>Botón que abre el Chat</td><td>Sí</td></tr>
+  </tbody>
+</ScrollTable>
+
+## Cuándo usarla
+
+**Úsala cuando**
+
+- Quieres dar cara a Stella, la asistente del Chat.
+
+**No la uses cuando**
+
+- Necesitas un icono: usa el asterisco del set de iconos.
+- Sería lo único que explica algo: es decorativa y el lector de pantalla no la lee.
+
+## Recomendaciones de uso
+
+- Una o dos por pantalla. Cada una se mueve por su cuenta.
+- Si se mueve más de cinco segundos, ofrece cerca un botón para pausarla (ver [Accesibilidad](?path=/docs/foundations-accesibilidad--docs)).
+- La sombra solo tiene sentido si flota.
+
+## Do y don’t
+
+<DoDont items={[
+  { type: "do", html: m({ size: 72, paused: true }), text: "Con sombra cuando flota: parece que se separa del suelo." },
+  { type: "dont", html: m({ size: 72, float: false, shadow: true, paused: true }), text: "Sombra sin flotar: la mascota parece pegada a una mancha." },
+]} />

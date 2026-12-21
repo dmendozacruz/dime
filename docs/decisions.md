@@ -96,6 +96,8 @@ código) y se registra en `CHANGELOG.md`.
 
 ## D-013 · Un solo radio, sin token · 2026-11-18
 
+> Sustituida por D-031 (21-12-2026).
+
 **Decisión:** el único radio de DIME es 100 px (píldora), en botones y etiquetas.
 No se crea token: se escribe en el CSS del componente con un comentario.
 **Motivo:** un token para un único valor no aporta nada (decisión de Diana; así
@@ -381,3 +383,15 @@ hook propio: Diana solo lo está probando.
 - La confirmación de las órdenes de git solo existe en Claude Code; con otros agentes
   sigue dependiendo de `AGENTS.md`.
 - El gate (D-025) sigue siendo la comprobación que decide; el hook de git avisa antes.
+
+## D-031 · Escala de radios · 2026-12-21
+
+**Decisión:** DIME tiene una escala de radios en la colección Globals de Figma:
+`radius/xs` 4, `radius/m` 16, `radius/l` 20, `radius/xl` 24 y `radius/pill` 100. En código
+son `--radius-xs` … `--radius-pill`, generados como el resto de tokens.
+**Motivo:** el Chat trajo radios nuevos (el campo, los mensajes, el saludo y el panel), así
+que se cumple la condición de D-013 para crear la escala (decisión de Diana).
+**Consecuencias:**
+- Ningún radio se escribe a mano: sale de la escala. La píldora pasa a ser `--radius-pill`.
+- Los círculos (avatares, botones redondos) siguen con `50%`, que no es un valor de la escala.
+- Las imágenes y capturas de producto siguen sin esquinas redondeadas.

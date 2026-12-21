@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Elevation, Blur } from "../blocks/SpaceTokens.jsx";
+
+<Meta title="Foundations/Elevación y desenfoque" />
+
+# Elevación y desenfoque
+
+Tokens de sombra y desenfoque que separan una capa del fondo y dan profundidad a la interfaz.
+
+## Elevación
+
+Sombras que separan un elemento del fondo. Cuanto más alto el nivel, más flota el elemento.
+
+```css
+.captura-destacada {
+  box-shadow: var(--elevation-m);
+}
+```
+
+Una sombra nunca es el único indicador de que algo es interactivo o está seleccionado: en modo de alto contraste las sombras desaparecen.
+
+<Elevation />
+
+## Desenfoque
+
+Desenfoque del fondo del header: deja ver, borroso, el contenido que pasa por debajo. Siempre va con un fondo semitransparente (`background/default` al 85 %); el desenfoque solo no basta.
+
+```css
+.site-header {
+  background: color-mix(in srgb, var(--color-background-default) 85%, transparent);
+  backdrop-filter: var(--blur-header);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--color-background-default);
+    backdrop-filter: none;
+  }
+}
+```
+
+El texto que va encima tiene que leerse igual sin el desenfoque: si el navegador no lo soporta o la persona pide menos transparencia, el fondo queda sólido.
+
+<Blur />
+

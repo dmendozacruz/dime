@@ -7,7 +7,7 @@
   align-items: center;
   padding: calc(var(--space-1) - 1px) calc(var(--space-3) - 1px); /* 4px 12px con el borde dentro: 28px */
   border: 1px solid var(--color-border-medium);
-  border-radius: 100px; /* píldora: único radio de DIME */
+  border-radius: var(--radius-pill);
   color: var(--color-content-default);
   font-family: var(--font-family-base);
   font-size: var(--font-size-label-m); /* 14px */

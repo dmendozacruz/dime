@@ -13,7 +13,7 @@ export const msg = (m) => '<div class="dime-chat"><div class="dime-chat__message
 
 # Chat
 
-<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." updated="17-12-2026" />
+<ComponentHeader description="Botón flotante que abre un panel para conversar con un asistente, escribiendo o dictando." figmaNode="829:311" updated="21-12-2026" />
 
 <ComponentTabs component="chat" current="uso" />
 
@@ -26,15 +26,17 @@ export const msg = (m) => '<div class="dime-chat"><div class="dime-chat__message
 <ScrollTable>
   <thead><tr><th>Nº</th><th>Parte</th><th>Qué es</th><th>Estilo y token</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td><strong>Botón</strong></td><td>Abre el chat. Círculo de 64 px con el símbolo del asistente.</td><td><code>background/default</code> · <code>border/default</code> · <code>elevation/m</code></td></tr>
-    <tr><td>2</td><td><strong>Saludo</strong></td><td>Globo corto que invita a preguntar. Sale con el cursor o con el teclado.</td><td><code>background/default</code> · <code>elevation/m</code> · <code>body/m</code></td></tr>
-    <tr><td>3</td><td><strong>Cabecera</strong></td><td>Nombre del asistente, aviso de que es una IA, ampliar y cerrar.</td><td><code>border/subtle</code> · <code>content/subtle</code> · icons expand y close</td></tr>
-    <tr><td>4</td><td><strong>Mensaje del asistente</strong></td><td>A la izquierda, con la esquina superior izquierda recta.</td><td><code>background/subtle</code> · <code>body/m</code></td></tr>
-    <tr><td>5</td><td><strong>Mensaje de la persona</strong></td><td>A la derecha, con la esquina inferior derecha recta.</td><td><code>yellow/50</code> · <code>body/m</code></td></tr>
-    <tr><td>6</td><td><strong>Preguntas sugeridas</strong></td><td>Atajos para empezar. Desaparecen al enviar la primera pregunta.</td><td><code>border/subtle</code> · <code>body/m</code> · icon link right</td></tr>
-    <tr><td>7</td><td><strong>Campo</strong></td><td>Píldora con el texto, el micrófono y el botón de enviar.</td><td><code>border/medium</code> · <code>border/default</code> con texto o foco</td></tr>
-    <tr><td>8</td><td><strong>Error</strong></td><td>Mensaje de una línea debajo del campo.</td><td><code>feedback/error/content</code> · <code>label/m</code></td></tr>
-    <tr><td>9</td><td><strong>Aviso</strong></td><td>Recuerda que la IA puede equivocarse y enlaza a privacidad.</td><td><code>content/subtle</code> · <code>label/m</code></td></tr>
+    <tr><td>1</td><td><strong>Botón</strong></td><td>Abre el chat. Es la mascota de 88 px, que flota con su sombra.</td><td><a href="?path=/docs/componentes-mascot-uso--docs">Mascot</a> · 88 px</td></tr>
+    <tr><td>2</td><td><strong>Pausa</strong></td><td>Para el movimiento de la mascota. Sale con el cursor o el foco, y siempre en táctil.</td><td>Círculo de 24 px en una zona de 44 px · <code>border/default</code> · icons pause y play</td></tr>
+    <tr><td>3</td><td><strong>Saludo</strong></td><td>Globo corto que invita a preguntar. Sale con el cursor o con el teclado.</td><td><code>background/default</code> · <code>elevation/m</code> · <code>radius/l</code> · <code>body/m</code></td></tr>
+    <tr><td>4</td><td><strong>Cabecera</strong></td><td>La mascota de 40 px, el nombre, el rol («Asistente de IA de Diana»), ampliar y cerrar.</td><td><code>border/subtle</code> · <code>content/subtle</code> · icons expand y close</td></tr>
+    <tr><td>5</td><td><strong>Bienvenida</strong></td><td>Al empezar: el aviso «Stella se ha conectado al chat» en una píldora y la mascota de 72 px.</td><td><code>background/subtle</code> · <code>content/subtle</code> · <code>radius/pill</code> · <code>label/m</code></td></tr>
+    <tr><td>6</td><td><strong>Mensaje del asistente</strong></td><td>A la izquierda, con la esquina superior izquierda casi recta. El saludo de la bienvenida ocupa todo el ancho.</td><td><code>background/subtle</code> · <code>radius/xs</code> y <code>radius/l</code> · <code>body/m</code></td></tr>
+    <tr><td>7</td><td><strong>Mensaje de la persona</strong></td><td>A la derecha, con la esquina inferior derecha casi recta.</td><td><code>yellow/50</code> · <code>radius/xs</code> y <code>radius/l</code> · <code>body/m</code></td></tr>
+    <tr><td>8</td><td><strong>Preguntas sugeridas</strong></td><td>Atajos para empezar. Desaparecen al enviar la primera pregunta.</td><td><code>border/subtle</code> · <code>body/m</code> · icon link right</td></tr>
+    <tr><td>9</td><td><strong>Campo</strong></td><td>El texto arriba y, debajo a la derecha, el micrófono y enviar. Crece hasta 5 líneas (3 en móvil y táctil).</td><td><code>border/medium</code> · <code>border/default</code> con texto o foco · <code>radius/m</code></td></tr>
+    <tr><td>10</td><td><strong>Error</strong></td><td>Mensaje corto debajo del campo, con el icono danger delante.</td><td><code>feedback/error/content</code> · icono en <code>feedback/error/border</code> · <code>body/s</code></td></tr>
+    <tr><td>11</td><td><strong>Aviso</strong></td><td>Dice que se guardan las preguntas, pide no escribir datos personales y enlaza a privacidad.</td><td><code>content/subtle</code> · <code>label/m</code></td></tr>
   </tbody>
 </ScrollTable>
 
@@ -56,3 +58,4 @@ Mensajes del asistente, de la persona y la espera mientras llega la respuesta.
 - Cerrar el chat no borra la conversación. Al volver a abrirlo sigue donde estaba.
 - Los errores dicen qué hacer y caben en una línea, como «Activa el micrófono en tu navegador».
 - En mobile (hasta 768 px) el panel ocupa toda la pantalla y no hay botón de ampliar.
+- La mascota se mueve más de cinco segundos, así que el botón de pausa va siempre con ella.

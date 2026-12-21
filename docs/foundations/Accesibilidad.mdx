@@ -1,0 +1,65 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Accesibilidad" />
+
+# Accesibilidad
+
+Las consideraciones que comparten todos los componentes de DIME. Lo propio de cada uno (teclado, anuncios, nombres accesibles) está en su pestaña **Accesibilidad**.
+
+## El listón
+
+DIME cumple **WCAG 2.2 AA**. Cada componente tiene su página de accesibilidad y una prueba que se ejecuta en cada cambio, y el addon de accesibilidad de Storybook revisa todas las historias. Las pruebas automáticas no bastan, así que cada componente se revisa también con VoiceOver en desktop, con TalkBack en móvil y en un dispositivo real.
+
+## Foco
+
+Todo lo interactivo muestra el **doble anillo de foco** al navegar con teclado. Mide 6 px desde el borde del componente, con 2 px de hueco, 2 px de anillo interior oscuro (`--color-focus-ring-inner`) y 2 px de anillo exterior amarillo (`--color-focus-ring`). Así se ve sobre fondos claros y oscuros, y también en modo de alto contraste.
+
+- El foco nunca queda tapado por elementos fijos, como una cabecera o un botón flotante.
+- Lo que está oculto no recibe foco. Se oculta con `hidden`, `inert` o `visibility: hidden`, nunca solo con `opacity: 0`.
+- Al abrir algo, el foco entra en ello, y al cerrarlo vuelve al control que lo abrió.
+- Recibir el foco nunca abre, envía ni cambia de página por sí solo.
+
+## Áreas táctiles
+
+Todo control mide al menos **44 × 44 px** de zona pulsable, aunque lo que se ve sea más pequeño. El criterio pide 24 px, pero 44 px es más cómodo con el dedo y con poca precisión. El botón de pausa del Chat, por ejemplo, se ve como un círculo de 24 px y su zona pulsable mide 44 px.
+
+## Contraste y color
+
+<table>
+  <thead><tr><th>Qué</th><th>Contraste mínimo</th></tr></thead>
+  <tbody><tr><td>Texto</td><td>4,5:1 (3:1 si es grande)</td></tr><tr><td>Controles, bordes de estado y foco</td><td>3:1</td></tr></tbody>
+</table>
+
+El amarillo de acento no se usa para texto sobre blanco, porque no llega al contraste. Un estado nunca se indica solo con color. El error del Chat, por ejemplo, lleva el icono `danger` y un texto que dice qué hacer.
+
+## Movimiento
+
+Las animaciones respetan **«reducir movimiento»**. Con esa preferencia activada solo quedan fundidos o nada.
+
+Nada que empiece a moverse solo dura más de **5 segundos** sin un control para pararlo (WCAG 2.2.2, decisión D-020). Si un componente necesita un movimiento continuo, como la mascota del Chat, lleva un **control de pausa** con estas reglas.
+
+- Es un `<button>` con una zona pulsable de 44 px.
+- Su nombre dice qué para, por ejemplo «Pausar el movimiento de la mascota».
+- Indica si está pausado con `aria-pressed`, y el icono cambia de `pause` a `play`.
+- Al pausar, la animación se queda quieta en su postura de reposo, no en un fotograma cualquiera.
+- Está visible con el cursor o el foco, y siempre en pantallas táctiles.
+
+## Texto y zoom
+
+Los tamaños de texto van en `rem`, así que crecen con la preferencia de cada persona. Todo funciona al 200 % de zoom y a 320 px de ancho sin scroll horizontal, también con textos largos. Los textos de la interfaz se escriben en lenguaje claro, con frases cortas y una idea por frase.
+
+## Iconos
+
+Un icono ayuda a reconocer una acción, pero nunca la sustituye. El significado está también en el texto o en el nombre accesible del control. Si el icono acompaña a un texto que ya dice lo mismo, se oculta al lector de pantalla con `aria-hidden="true"`. Ver [Iconos](?path=/docs/foundations-iconos--docs).
+
+## Mensajes
+
+Los errores y los avisos se anuncian desde una zona que ya existe en la página (`role="alert"` o `role="status"`), nunca desde una que se crea en el momento. Así el lector de pantalla los lee siempre. Para repetir el mismo mensaje, se vacía la zona y se vuelve a escribir con un pequeño retraso.
+
+## Fuentes
+
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [Patrones del APG](https://www.w3.org/WAI/ARIA/apg/patterns/)
+- [Foco no tapado](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum)
+- [Tamaño de objetivo](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum)
+- [Pausar, detener, ocultar](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide)
